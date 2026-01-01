@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.pyo
+.DS_Store
+
+# Local quickstart inputs and outputs
+/receipt.txt
+/my-deck.json
+/my-deck.html
+/my-embed.html

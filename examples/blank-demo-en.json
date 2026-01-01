@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.0",
+  "locale": "en",
+  "app": "demo",
+  "appLabel": "Review desk",
+  "batch": "demo-en-01",
+  "version": "v1",
+  "title": "Review deck",
+  "subtitle": "Swipe a card header or choose an action below.",
+  "shelves": [
+    {"id": "inbox", "label": "Inbox", "tone": 0},
+    {"id": "design", "label": "Design", "tone": 1},
+    {"id": "tools", "label": "Tools", "tone": 2}
+  ],
+  "actions": {
+    "right": {"label": "Start", "description": "Add this to the next round.", "groupTitle": "Ready to start"},
+    "left": {"label": "Later", "description": "Revisit this when the timing is right.", "groupTitle": "Revisit later"},
+    "up": {"label": "Discuss", "description": "Set aside a question for discussion.", "groupTitle": "For discussion"},
+    "down": {"label": "File", "description": "Keep this for reference.", "groupTitle": "Filed"}
+  },
+  "cards": [
+    {
+      "id": "demo-01",
+      "shelf": "inbox",
+      "badge": "Guide",
+      "title": "Write a quick start guide",
+      "subtitle": "First steps for new readers",
+      "summary": "Help readers finish their first task in five minutes.",
+      "premise": "Setup instructions are spread across three pages.",
+      "advice": "Start with one working example. Ask a new reader to try it without help.",
+      "sourceIds": ["DOC-01"],
+      "tags": ["Writing", "Onboarding"]
+    },
+    {
+      "id": "demo-02",
+      "shelf": "design",
+      "badge": "Color",
+      "title": "Check label contrast",
+      "summary": "Make small labels easier to read.",
+      "premise": "Some labels are hard to see in dark mode.",
+      "advice": "Compare each label against both backgrounds and adjust the faintest ones.",
+      "sourceIds": ["UI-01", "UI-02"]
+    },
+    {
+      "id": "demo-03",
+      "shelf": "tools",
+      "badge": "Test",
+      "title": "Test the offline checklist",
+      "premise": "Readers may open the guide without a connection.",
+      "advice": "Open a local copy with networking disabled and follow every step."
+    },
+    {
+      "id": "demo-04",
+      "shelf": "inbox",
+      "badge": "Notes",
+      "title": "List questions",
+      "premise": "A few terms in the guide need examples.",
+      "advice": "List unfamiliar terms and add a short definition for each one."
+    }
+  ]
+}

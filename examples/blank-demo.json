@@ -1,0 +1,113 @@
+{
+  "schemaVersion": "1.0",
+  "app": "demo",
+  "appLabel": "示例工作台",
+  "batch": "demo-batch-01",
+  "version": "v1",
+  "storageKey": "deck.demo.demo-batch-01.v1",
+  "title": "通用筛选卡包 · 空白示例",
+  "subtitle": "滑动卡头或点选下方按钮，筛完后复制回执。",
+  "fieldLabels": {
+    "summary": "事项摘要",
+    "premise": "当前前提",
+    "advice": "参考建议",
+    "notePlaceholder": "选填：补充约束、修改方向或排期说明…"
+  },
+  "finish": {
+    "enabled": true,
+    "tilt": true,
+    "intensity": 1.0,
+    "maxDegrees": 3.1,
+    "sensorTimeout": 3600
+  },
+  "shelves": [
+    { "id": "inbox", "label": "待评估", "tone": 0 },
+    { "id": "build", "label": "方案项", "tone": 1 },
+    { "id": "ops", "label": "维护项", "tone": 2 }
+  ],
+  "actions": {
+    "right": {
+      "label": "优先推进",
+      "stamp": "优先推进",
+      "description": "同意纳入本轮执行清单，按卡面建议或补充备注进入下一步。",
+      "groupTitle": "优先推进",
+      "noteLabel": "执行备注",
+      "confirm": false,
+      "askDate": false
+    },
+    "left": {
+      "label": "改期再看",
+      "stamp": "改期再看",
+      "description": "当前条件未齐或优先级靠后，可在备注里写明复看条件。",
+      "groupTitle": "改期再看",
+      "noteLabel": "复看条件",
+      "confirm": false,
+      "askDate": false
+    },
+    "up": {
+      "label": "先深聊",
+      "stamp": "先深聊",
+      "description": "方向有价值但关键边界尚未敲定，贴回回执后单独展开方案讨论。",
+      "groupTitle": "先深聊",
+      "noteLabel": "讨论焦点",
+      "confirm": false,
+      "askDate": false
+    },
+    "down": {
+      "label": "暂归档",
+      "stamp": "松开归档",
+      "description": "本轮暂不投入精力，归档留痕减负，后续有需要仍可重新启用。",
+      "groupTitle": "暂归档",
+      "noteLabel": "归档原因",
+      "confirm": false,
+      "askDate": false
+    }
+  },
+  "cards": [
+    {
+      "id": "demo-01",
+      "subtitle": "第一轮筛选 · 示例事项",
+      "shelf": "inbox",
+      "badge": "单卡",
+      "title": "梳理文档目录与快速上手页",
+      "summary": "把分散的说明合成一页，方便新成员快速上手。",
+      "premise": "现有草稿使用了不同的术语和命令示例。",
+      "advice": "先写一个可以直接运行的示例。请新成员照着操作一遍，补齐遗漏的步骤，再整理进阶章节。",
+      "sourceIds": ["SAMPLE-001"],
+      "tags": ["文档", "入门"]
+    },
+    {
+      "id": "demo-02",
+      "shelf": "build",
+      "badge": "方案",
+      "title": "增加自定义主题色板预设",
+      "summary": "为不同业务线的筛选卡包提供多套低饱和默认配色，减少手工调色。",
+      "premise": "现有三套基础低饱和色板已能覆盖常见分组，扩展色板需兼顾深浅模式对比度。",
+      "advice": "建议先深聊：确认是否只保留 6 套受控色板，避免自由配色破坏无障碍可读性。",
+      "sourceIds": ["SAMPLE-002", "SAMPLE-003"],
+      "tags": ["视觉", "无障碍"]
+    },
+    {
+      "id": "demo-03",
+      "shelf": "ops",
+      "badge": "巡检",
+      "title": "定期静态合规与脱敏巡检",
+      "summary": "在每次模板发版前自动跑单测与关键词脱敏扫描，防外链或敏感路径混入。",
+      "premise": "本地零依赖单测脚本已就位，只需明确发版前必跑的校验命令清单。",
+      "advice": "建议优先推进：将单测与脱敏检查写入发版核对清单，作为每次构建后的固定门禁。",
+      "sourceIds": ["SAMPLE-004"],
+      "tags": ["质量", "自动化"]
+    },
+    {
+      "id": "demo-04",
+      "shelf": "inbox",
+      "badge": "观察",
+      "title": "评估离线音频方案",
+      "summary": "探索在独立离线卡包中按需挂载本地短音频讲解，供不方便盯屏时听卡。",
+      "premise": "内嵌沙箱容器通常限制音频播放，语音挂点仅适用于独立浏览器打开的离线形态。",
+      "advice": "建议改期再看：先稳定文字筛选与回执核账主链路，后续有离线听卡需求再按需挂载。",
+      "sourceIds": ["SAMPLE-005"],
+      "tags": ["离线扩展", "待评估"]
+    }
+  ]
+}

@@ -1,0 +1,3278 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>通用筛选卡包 · 空白示例</title>
+<style>
+html{
+ color-scheme:light dark;
+ margin:0;
+ padding:0;
+ width:100%;
+ overflow-x:clip;
+ -webkit-text-size-adjust:100%;
+}
+body{
+ box-sizing:border-box;
+ min-height:0;
+ width:100%;
+ margin:0;
+ padding:0;
+ overflow-x:clip;
+ background:var(--background,light-dark(#ffffff,#141615));
+ color:var(--foreground,light-dark(#1f2926,#edf1ee));
+}
+body[data-mode="offline"]{
+ background:var(--background,light-dark(#f4f6f3,#121514));
+}
+#cc-lab{
+ box-sizing:border-box;
+ width:100%;
+ max-width:720px;
+ margin:0 auto;
+ padding:6px 10px 14px;
+ container:wallet/inline-size;
+}
+body[data-mode="offline"] #cc-lab{
+ max-width:560px;
+ padding:14px 12px 28px;
+}
+#cc-app{
+ --desk:var(--background,light-dark(#ffffff,#141615));
+ --sheet:var(--card,light-dark(#fffefa,#242826));
+ --sheet-fg:var(--card-foreground,var(--foreground,light-dark(#1f2926,#edf1ee)));
+ --panel:var(--muted,light-dark(#ecefe9,#1e2220));
+ --pen:var(--foreground,light-dark(#1f2926,#edf1ee));
+ --soft:var(--muted-foreground,light-dark(#5b6661,#adb8b2));
+ --edge:var(--border,light-dark(#d8ddd7,#39423d));
+ --lift:light-dark(#24392e14,#0005);
+ --jade:light-dark(#215f4c,#9ed4b8);
+ --fill:light-dark(#245e4d,#a7dbc4);
+ --on:light-dark(#ffffff,#132c23);
+ --gold:light-dark(#935722,#ebbc78);
+ --ice:light-dark(#375d82,#98c2e6);
+ --rust:light-dark(#7c4b3c,#d89d88);
+ --hover:var(--secondary,light-dark(#e8ece7,#272d2a));
+ --hover-bg:var(--accent,light-dark(#dfe6df,#2d3531));
+ --hover-fg:var(--accent-foreground,var(--pen));
+ --cream:light-dark(#ffffff,#f5faf7);
+ --shade:light-dark(#0c1a2130,#0006);
+ --round:var(--radius,18px);
+ --gap:46px;
+ --cursor-interaction:pointer;
+ font:400 14px/1.5 var(--font-sans,-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif);
+ letter-spacing:0;
+ color:var(--pen);
+ background:transparent;
+ border:0;
+ border-radius:0;
+ overflow-x:clip;
+ padding:0;
+ margin:0;
+ width:100%;
+}
+#cc-app,#cc-app *{box-sizing:border-box}
+#cc-app :where(h1,h2,h3,h4,p,ul,li,article){margin:0}
+#cc-app :where(button,input,textarea,select){color:inherit;font:inherit}
+#cc-app button{
+ border:0;
+ border-radius:11px;
+ background:transparent;
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ line-height:1.28;
+ font-weight:520;
+ gap:5px;
+ padding:7px 10px;
+ min-height:36px;
+ cursor:var(--cursor-interaction,pointer);
+ transition:background .18s,transform .15s,border-color .18s,color .18s;
+ touch-action:manipulation;
+}
+#cc-app :is(button,select,input,summary,.cc-titlebar):focus-visible{
+ outline:2px solid var(--jade);
+ outline-offset:-2px;
+}
+#cc-app .cc-cover button:focus-visible{outline-color:var(--cream)}
+#cc-app button:disabled{opacity:.38;cursor:default}
+#cc-app button:active:not(:disabled){transform:scale(.97)}
+@media(hover:hover){
+ #cc-app button:not(.cc-main):not(.cc-danger):not(.cc-row):not([aria-pressed="true"]):not([data-has-done="true"]):hover:not(:disabled){background:var(--hover-bg);color:var(--hover-fg)}
+}
+#cc-app i[data-ic]{display:inline-flex;flex:none}
+#cc-app i[data-ic] svg{width:16px;height:16px}
+#cc-app [hidden]{display:none!important}
+#cc-app .cc-space{flex:1;min-width:4px}
+
+/* Header */
+#cc-app .cc-head{
+ display:flex;
+ align-items:center;
+ gap:7px;
+ padding:4px 0 6px;
+ min-width:0;
+}
+#cc-app #cc-locale{
+ font-size:12px;gap:4px;white-space:nowrap;flex:none;
+ padding:5px;color:var(--soft);border-radius:8px
+}
+html[lang="en"] #cc-locale [lang="en"],html[lang="zh-CN"] #cc-locale [lang="zh"]{
+ color:var(--jade);font-weight:700
+}
+#cc-app .cc-tabs b{font-weight:inherit}
+#cc-app .cc-logo{width:22px;height:22px;color:var(--jade);flex:none}
+#cc-app h1{
+ font-size:16.5px;
+ font-weight:640;
+ letter-spacing:.01em;
+ overflow-wrap:anywhere;
+ min-width:0;
+}
+#cc-app .cc-progress{
+ font-size:11px;
+ font-weight:560;
+ color:var(--jade);
+ background:color-mix(in srgb,var(--jade),transparent 88%);
+ padding:3px 8px;
+ border-radius:999px;
+ font-variant-numeric:tabular-nums;
+ white-space:nowrap;
+ flex:none;
+}
+#cc-app #cc-copy-btn{
+ background:var(--sheet);
+ border:1px solid var(--edge);
+ padding:6px 11px;
+ border-radius:999px;
+ font-size:12px;
+ font-weight:580;
+ box-shadow:0 1px 2px var(--lift);
+ white-space:nowrap;
+ flex:none;
+}
+#cc-app #cc-copy-btn[data-has-done="true"]{
+ background:var(--fill);
+ color:var(--on);
+ border-color:transparent;
+}
+#cc-app #cc-copy-btn[data-has-done="true"]:hover:not(:disabled){
+ background:color-mix(in srgb,var(--fill),var(--on) 10%);
+}
+#cc-app .cc-subtitle{
+ font-size:12px;
+ color:var(--soft);
+ margin:-2px 0 7px;
+ line-height:1.45;
+ overflow-wrap:anywhere;
+}
+
+/* Shelf filter capsules */
+#cc-app .cc-shelves{
+ display:flex;
+ flex-wrap:wrap;
+ gap:6px;
+ padding:2px 0 8px;
+}
+#cc-app .cc-pill{
+ flex:1 1 auto;
+ min-width:0;
+ padding:6px 9px;
+ min-height:34px;
+ border-radius:999px;
+ font-size:12px;
+ font-weight:540;
+ color:var(--soft);
+ background:var(--panel);
+ border:1px solid transparent;
+ white-space:normal;
+ overflow-wrap:anywhere;
+ font-variant-numeric:tabular-nums;
+}
+#cc-app .cc-pill[aria-pressed="true"]{
+ color:var(--cream);
+ border-color:transparent;
+ box-shadow:0 1px 4px var(--lift);
+}
+#cc-app .cc-pill[data-tone="all"][aria-pressed="true"]{background:light-dark(#2b4c42,#356657)}
+#cc-app .cc-pill[data-tone="0"][aria-pressed="true"]{background:light-dark(#246b57,#28725d)}
+#cc-app .cc-pill[data-tone="1"][aria-pressed="true"]{background:light-dark(#32567c,#39628b)}
+#cc-app .cc-pill[data-tone="2"][aria-pressed="true"]{background:light-dark(#8b5234,#945838)}
+#cc-app .cc-pill[data-tone="3"][aria-pressed="true"]{background:light-dark(#644174,#734b85)}
+#cc-app .cc-pill[data-tone="4"][aria-pressed="true"]{background:light-dark(#4e6632,#5a753a)}
+#cc-app .cc-pill[data-tone="5"][aria-pressed="true"]{background:light-dark(#415268,#4d617a)}
+
+/* View Tabs */
+#cc-app .cc-tabs{
+ position:relative;
+ display:flex;
+ align-items:center;
+ gap:12px;
+ border-bottom:1px solid color-mix(in srgb,var(--edge),transparent 40%);
+ padding-bottom:2px;
+}
+#cc-app .cc-tabs button{
+ padding:0 2px;
+ min-height:34px;
+ font-size:13px;
+ border-radius:0;
+ color:var(--soft);
+ white-space:nowrap;
+}
+#cc-app .cc-tabs button[aria-pressed="true"]{
+ color:var(--pen);
+ box-shadow:inset 0 -2px var(--jade);
+ font-weight:600;
+}
+#cc-app .cc-tabs span{font-variant-numeric:tabular-nums}
+#cc-app #cc-spread{
+ font-size:12px;
+ color:var(--soft);
+ border-radius:8px;
+ padding:4px 8px;
+}
+
+/* Desk & Wallet palette (6 low-saturation shelf tones) */
+#cc-app .cc-desk{
+ position:relative;
+ isolation:isolate;
+ margin:11px 0 6px;
+ perspective:1160px;
+}
+#cc-app .cc-wallet[data-kind="0"]{--base:light-dark(#1f6450,#1a5443);--light:light-dark(#327c66,#2c6d5a)}
+#cc-app .cc-wallet[data-kind="1"]{--base:light-dark(#2e5176,#274463);--light:light-dark(#456a92,#3a5d82)}
+#cc-app .cc-wallet[data-kind="2"]{--base:light-dark(#834b30,#724129);--light:light-dark(#a16242,#8f5638)}
+#cc-app .cc-wallet[data-kind="3"]{--base:light-dark(#5b3a6b,#4d305c);--light:light-dark(#764f8a,#664378)}
+#cc-app .cc-wallet[data-kind="4"]{--base:light-dark(#465c2d,#3a4d24);--light:light-dark(#5d783d,#4f6733)}
+#cc-app .cc-wallet[data-kind="5"]{--base:light-dark(#3a4b61,#303f52);--light:light-dark(#506580,#43566e)}
+
+#cc-app [data-wf-surface][data-kind="0"]{--wf-hue:#126d59;--wf-deep:#062522;--wf-accent:#4ef0c9}
+#cc-app [data-wf-surface][data-kind="1"]{--wf-hue:#28538c;--wf-deep:#091528;--wf-accent:#7aaeff}
+#cc-app [data-wf-surface][data-kind="2"]{--wf-hue:#995534;--wf-deep:#321711;--wf-accent:#ffc187}
+#cc-app [data-wf-surface][data-kind="3"]{--wf-hue:#6e3f85;--wf-deep:#21112b;--wf-accent:#d9a6ff}
+#cc-app [data-wf-surface][data-kind="4"]{--wf-hue:#536e2f;--wf-deep:#1a260d;--wf-accent:#b8eb7a}
+#cc-app [data-wf-surface][data-kind="5"]{--wf-hue:#3e5875;--wf-deep:#121b26;--wf-accent:#9ec8f5}
+
+/* Stacked card heads */
+#cc-app #cc-list{position:relative}
+#cc-app #cc-list[data-wf-field]{--wf-overlap:-8px}
+#cc-app .cc-row{
+ display:flex;
+ isolation:isolate;
+ align-items:center;
+ position:relative;
+ justify-content:flex-start;
+ width:calc(100% - 2 * var(--inset,0%));
+ margin-inline:auto;
+ gap:8px;
+ padding:0 15px;
+ height:var(--gap);
+ font-size:13.5px;
+ text-align:left;
+ font-weight:550;
+ color:var(--cream);
+ border-radius:var(--round) var(--round) 0 0;
+}
+#cc-app .cc-row:before,#cc-app .cc-cover{
+ background:linear-gradient(112deg,var(--light),var(--base));
+ box-shadow:0 -2px 12px var(--shade),inset 0 1px color-mix(in srgb,var(--cream),transparent 80%);
+ border-radius:var(--round);
+}
+#cc-app .cc-row:before{
+ content:"";
+ position:absolute;
+ z-index:-1;
+ inset:0 0 -34px;
+}
+#cc-app #cc-list[data-wf-field] .cc-row:before{
+ background:
+  linear-gradient(116deg,transparent calc(var(--wf-at) - 22%),#ffffff0b calc(var(--wf-at) - 9%),
+    #ffeef433 calc(var(--wf-at) - 3%),#bfffe42e var(--wf-at),#97d6ff21 calc(var(--wf-at) + 5%),transparent calc(var(--wf-at) + 17%)),
+  radial-gradient(ellipse 36% 54px at var(--wf-at) 12px,#f5fffe29,transparent 96%),
+  linear-gradient(112deg,color-mix(in srgb,var(--light),#061626 28%),color-mix(in srgb,var(--base),#061222 49%));
+}
+#cc-app #cc-list .cc-row:last-child:before{bottom:-148px}
+#cc-app #cc-list[data-open="true"] .cc-row:last-child:before{bottom:-8px}
+#cc-app #cc-list[data-open="true"] .cc-row:last-child:after{border-radius:var(--round)}
+#cc-app #cc-list[data-open="true"]{padding-bottom:10px}
+#cc-app .cc-row:hover:before{filter:brightness(1.07)}
+#cc-app .cc-row:hover:not(:disabled){background:none}
+#cc-app .cc-row:active:not(:disabled){transform:translateY(-2px)}
+#cc-app .cc-row:focus-visible{z-index:3;outline:2px solid var(--cream);outline-offset:-3px}
+#cc-app .cc-emblem{
+ display:inline-grid;
+ place-items:center;
+ width:26px;
+ height:26px;
+ flex:none;
+ background:color-mix(in srgb,var(--cream),transparent 84%);
+ border-radius:50%;
+}
+#cc-app .cc-emblem i svg{width:14px;height:14px}
+#cc-app .cc-row-shelf{
+ font-size:11.5px;
+ font-weight:560;
+ padding:1px 6px;
+ border-radius:999px;
+ background:color-mix(in srgb,var(--cream),transparent 84%);
+ white-space:nowrap;
+ flex:none;
+}
+#cc-app .cc-row-title{
+ overflow:hidden;
+ white-space:nowrap;
+ text-overflow:ellipsis;
+ min-width:0;
+ flex:1;
+}
+#cc-app #cc-list[data-wf-field] .cc-row-title{text-shadow:0 1px 3px #09183077}
+#cc-app .cc-row-type{
+ white-space:nowrap;
+ font-size:11px;
+ font-weight:480;
+ opacity:1;
+ flex:none;
+ padding:2px 6px;
+ border-radius:6px;
+ background:#07162566;
+}
+#cc-app .cc-row .cc-arrow{opacity:.78;flex:none}
+
+/* Front Sheet */
+#cc-app .cc-sheet{
+ isolation:isolate;
+ position:relative;
+ min-height:300px;
+ padding:18px 16px;
+ display:flex;
+ flex-direction:column;
+ overflow:hidden;
+ border-radius:var(--round);
+ background:var(--sheet);
+ color:var(--sheet-fg);
+ box-shadow:0 1px 3px var(--lift),0 9px 21px var(--lift);
+ border:1px solid var(--edge);
+ overflow-wrap:anywhere;
+ transform-origin:50% 100%;
+}
+#cc-app .cc-sheet.cc-front{
+ display:block;
+ min-height:0;
+ padding:0;
+ border:0;
+ box-shadow:0 -3px 16px var(--shade),0 8px 16px var(--lift);
+}
+#cc-app .cc-sheet.cc-front[data-wf-surface]{
+ box-shadow:0 -3px 12px #02081029,0 1px 3px #07101921,
+   var(--wf-shadow-x) var(--wf-shadow-y) var(--wf-blur) color-mix(in srgb,var(--wf-deep) 24%,transparent);
+}
+#cc-app .cc-sheet[data-drag] .cc-cover{
+ user-select:none;
+ -webkit-user-select:none;
+ cursor:grab;
+}
+#cc-app .cc-sheet[data-drag] .cc-cover:active{cursor:grabbing}
+#cc-app .cc-sheet[data-drag] .cc-cover:before,#cc-app .cc-sheet[data-drag] .cc-cover:after{content:none}
+#cc-app .cc-sheet[data-stamp]:after{
+ content:attr(data-stamp);
+ position:absolute;
+ left:50%;
+ top:24%;
+ transform:translate(-50%,-50%) rotate(-5deg);
+ color:var(--stamp-color,var(--jade));
+ border:3px solid currentColor;
+ padding:5px 16px;
+ border-radius:11px;
+ font-size:18px;
+ font-weight:700;
+ max-width:90%;
+ width:max-content;
+ overflow-wrap:anywhere;
+ background:var(--sheet);
+ box-shadow:0 4px 24px var(--lift);
+ pointer-events:none;
+ z-index:5;
+}
+
+/* Front Cover (Draggable optical surface) */
+#cc-app .cc-cover{
+ position:relative;
+ isolation:isolate;
+ color:var(--cream);
+ box-shadow:none;
+ overflow:hidden;
+ touch-action:none;
+ padding:16px 18px 18px;
+ border-radius:var(--round) var(--round) 0 0;
+}
+#cc-app [data-wf-surface] .cc-cover{
+ background:var(--wf-deep);
+ color:var(--wf-ink);
+}
+#cc-app .cc-grip{
+ width:34px;
+ height:4px;
+ position:absolute;
+ top:8px;
+ left:calc(50% - 17px);
+ opacity:.44;
+ background:var(--cream);
+ border-radius:6px;
+}
+#cc-app .cc-face{
+ display:flex;
+ align-items:center;
+ gap:7px;
+ font-size:12.5px;
+ font-weight:540;
+ margin-top:4px;
+}
+#cc-app .cc-face-shelf{font-weight:600;white-space:nowrap}
+#cc-app .cc-face-badge{
+ font-size:11.5px;
+ font-weight:500;
+ padding:2px 8px;
+ border-radius:999px;
+ background:color-mix(in srgb,var(--cream),transparent 82%);
+ white-space:nowrap;
+}
+#cc-app [data-wf-cover] .cc-face-badge{
+ background:#0b152455;
+ box-shadow:inset 0 1px 0 #f3ffff36;
+}
+#cc-app .cc-face-pos{
+ margin-left:auto;
+ font-size:11.5px;
+ opacity:.96;
+ font-variant-numeric:tabular-nums;
+ white-space:nowrap;
+}
+#cc-app button.cc-question{
+ position:relative;
+ z-index:3;
+ flex:none;
+ width:32px;
+ height:32px;
+ min-width:32px;
+ min-height:32px;
+ padding:0;
+ border-radius:50%;
+ color:inherit;
+ background:#0b152445;
+}
+#cc-app .cc-focus{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ margin-top:12px;
+}
+#cc-app .cc-focus>div{min-width:0;flex:1}
+#cc-app .cc-cover h2{
+ font-size:19.5px;
+ line-height:1.34;
+ font-weight:640;
+ color:inherit;
+ text-wrap:pretty;
+}
+#cc-app .cc-peek{
+ position:absolute;inset:0;width:100%;height:100%;background:transparent!important;
+ border-radius:inherit;cursor:inherit;touch-action:none;z-index:2;transform:none!important
+}
+#cc-app .cc-peek:focus-visible{outline:2px solid var(--cream);outline-offset:-5px}
+#cc-app .cc-linkline{font-size:12.5px;font-weight:440;line-height:1.45;opacity:.91;margin-top:6px;letter-spacing:.02em}
+
+/* Card Details (Non-draggable safe input area) */
+#cc-app .cc-details{
+ padding:16px;
+ cursor:default;
+}
+#cc-app .cc-field{margin-bottom:10px}
+#cc-app .cc-label{
+ font-size:11.5px;
+ font-weight:600;
+ color:var(--soft);
+ letter-spacing:.02em;
+ margin-bottom:3px;
+}
+#cc-app .cc-value{
+ font-size:14px;
+ line-height:1.58;
+ color:var(--pen);
+}
+#cc-app .cc-premise{
+ font-size:13.5px;
+ line-height:1.56;
+ color:var(--soft);
+}
+#cc-app .cc-advice{
+ margin:9px 0 11px;
+ padding:9px 11px;
+ border-radius:11px;
+ border-left:3.5px solid var(--jade);
+ background:color-mix(in srgb,var(--jade),transparent 91%);
+ box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--jade),transparent 80%);
+}
+#cc-app .cc-advice .cc-advice-label{
+ font-size:11.5px;
+ font-weight:650;
+ color:var(--jade);
+ letter-spacing:.02em;
+ margin-bottom:3px;
+}
+#cc-app .cc-advice .cc-advice-text{
+ font-size:13.5px;
+ font-weight:530;
+ line-height:1.52;
+ color:var(--pen);
+}
+#cc-app .cc-static-adv{
+ font-size:12.5px;
+ line-height:1.52;
+ color:var(--pen);
+ padding:6px 8px;
+ border-radius:8px;
+ border-left:3px solid var(--jade);
+ background:color-mix(in srgb,var(--jade),transparent 91%);
+}
+#cc-app .cc-static-adv b{font-weight:640;color:var(--jade)}
+@container wallet (width < 390px){
+ #cc-app .cc-advice{padding:8px 10px;margin:8px 0 9px}
+ #cc-app .cc-advice .cc-advice-text{font-size:13px}
+ #cc-app .cc-details .cc-value{font-size:13.5px}
+ #cc-app .cc-details .cc-premise{font-size:12px}
+}
+#cc-app .cc-note{
+ display:block;
+ resize:none;
+ min-height:48px;
+ max-height:134px;
+ width:100%;
+ font-size:16px;
+ line-height:1.48;
+ margin-top:10px;
+ padding:9px 11px;
+ border-radius:12px;
+ border:1px solid var(--edge);
+ background:var(--desk);
+ color:var(--pen);
+ user-select:text;
+ -webkit-user-select:text;
+ cursor:text;
+}
+#cc-app .cc-note:focus{
+ outline:2px solid color-mix(in srgb,var(--ring,var(--jade)),transparent 45%);
+ outline-offset:-1px;
+ border-color:var(--jade);
+}
+#cc-app .cc-note::placeholder{color:var(--soft);font-size:12.5px}
+
+/* Mobile IME writing bar */
+#cc-app .cc-writing-head{
+ display:none;
+ align-items:center;
+ justify-content:space-between;
+ gap:8px;
+ margin-top:8px;
+ padding:6px 10px;
+ border-radius:10px;
+ background:var(--panel);
+ font-size:12px;
+}
+#cc-app .cc-note{scroll-margin-block:54px 18px}
+#cc-app[data-writing] :is(.cc-head,.cc-subtitle,#cc-disk,.cc-shelves,.cc-tabs,.cc-foot,footer,#cc-status,.cc-cover,.cc-field,.cc-titlebar,.cc-subhead,.cc-blurb,.cc-ids,.cc-choices,.cc-form label){display:none}
+#cc-app[data-writing] #cc-list{display:none}
+#cc-app[data-writing] .cc-desk{margin:0;min-height:var(--writing-room,330px)}
+#cc-app[data-writing] .cc-sheet{padding:4px 10px 12px;min-height:0;overflow:visible}
+#cc-app[data-writing] .cc-details{padding:0}
+#cc-app[data-writing] .cc-writing-head{display:flex;align-items:center;gap:8px;font-size:13px}
+#cc-app .cc-writing-head strong{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#cc-app .cc-writing-head button{min-height:44px;flex-shrink:0;font-size:14px;color:var(--jade);font-weight:600}
+#cc-app[data-writing] .cc-note{
+ margin:0;font-size:16px;resize:none;height:var(--note-height,106px);min-height:50px;
+ overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;line-height:1.45;
+}
+#cc-app[data-writing] :is(.cc-form,.cc-actions,.cc-moves){margin:8px 0 0;padding-block:0;border:0}
+#cc-app[data-writing] .cc-form{gap:0}
+#cc-app[data-writing] .cc-moves{display:none}
+#cc-app[data-writing] .cc-actions{display:none}
+#cc-app[data-writing] .cc-writing-head:not([data-current]),#cc-app[data-writing] .cc-done-wrap section:not(:has(.cc-editing)),#cc-app[data-writing] .cc-done-item:not(.cc-editing),#cc-app[data-writing] :is(.cc-done-meta,.cc-done-top,.cc-group-head){display:none}
+#cc-app[data-writing] .cc-editing{padding:0;background:none;border:0}
+
+/* 4-way Action Buttons */
+#cc-app .cc-moves{
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:6px;
+ margin-top:12px;
+}
+#cc-app .cc-moves button{
+ min-width:0;
+ gap:3px;
+ font-size:12.5px;
+ padding:7px 4px;
+ min-height:44px;
+ white-space:nowrap;
+ overflow:hidden;
+ text-overflow:ellipsis;
+}
+#cc-app .cc-moves button:not(.cc-main){background:var(--hover)}
+#cc-app .cc-moves button:not(.cc-main):hover:not(:disabled){background:var(--edge)}
+#cc-app .cc-main{background:var(--fill);color:var(--on);font-weight:600}
+#cc-app .cc-main:hover:not(:disabled){background:color-mix(in srgb,var(--fill),var(--on) 10%)}
+#cc-app .cc-alt{background:var(--hover)}
+#cc-app .cc-danger{
+ background:light-dark(#9a3e2c,#c96957);
+ color:#fff;
+ font-weight:600;
+}
+#cc-app .cc-danger:hover:not(:disabled){filter:brightness(1.08)}
+
+/* Sub-views (Confirm, Pause, Summary, Reset) */
+#cc-app .cc-titlebar{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:8px;
+ margin-bottom:10px;
+}
+#cc-app .cc-titlebar h3{font-size:17px;font-weight:640}
+#cc-app .cc-titlebar button{margin-right:-6px}
+#cc-app .cc-subhead{
+ font-size:14px;
+ font-weight:600;
+ color:var(--pen);
+ margin-bottom:4px;
+}
+#cc-app .cc-blurb{
+ font-size:13px;
+ line-height:1.55;
+ color:var(--soft);
+ margin-bottom:12px;
+ white-space:pre-wrap;
+}
+#cc-app .cc-choices{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:7px;
+ margin-bottom:12px;
+}
+#cc-app .cc-choices button{
+ justify-content:space-between;
+ padding:9px 11px;
+ min-height:42px;
+ background:var(--hover);
+ border:1px solid transparent;
+ font-size:13px;
+}
+#cc-app .cc-choices button[aria-pressed="true"]{
+ border-color:var(--jade);
+ background:color-mix(in srgb,var(--jade),transparent 88%);
+ color:var(--jade);
+}
+#cc-app .cc-choices button small{color:var(--soft);font-size:11.5px;font-variant-numeric:tabular-nums}
+#cc-app .cc-form{
+ display:grid;
+ gap:10px;
+ margin-bottom:12px;
+}
+#cc-app .cc-form label{
+ font-size:12px;
+ color:var(--soft);
+ display:grid;
+ gap:5px;
+}
+#cc-app .cc-form input[type="date"]{
+ padding:8px 10px;
+ border:1px solid var(--edge);
+ border-radius:10px;
+ width:100%;
+ min-width:0;
+ background:var(--desk);
+ color:var(--pen);
+ font-size:14px;
+}
+#cc-app .cc-actions{
+ display:flex;
+ align-items:center;
+ gap:8px;
+ border-top:1px dashed var(--edge);
+ margin-top:auto;
+ padding-top:12px;
+ flex-wrap:wrap;
+}
+#cc-app .cc-actions button{flex:1 1 auto;min-height:40px;font-size:13.5px}
+
+/* Summary & Pause Preview Panel */
+#cc-app .cc-summary-area{
+ width:100%;
+ min-height:190px;
+ max-height:340px;
+ resize:vertical;
+ padding:11px 12px;
+ border-radius:12px;
+ border:1px solid var(--edge);
+ background:var(--desk);
+ color:var(--pen);
+ font-family:var(--font-mono,ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"PingFang SC",monospace);
+ font-size:12.5px;
+ line-height:1.58;
+ user-select:text;
+ -webkit-user-select:text;
+}
+#cc-app .cc-summary-area.cc-compact-area{
+ min-height:92px;
+ max-height:180px;
+}
+#cc-app .cc-summary-area[data-fallback="true"]{
+ border-color:var(--gold);
+ box-shadow:0 0 0 2px color-mix(in srgb,var(--gold),transparent 72%);
+}
+#cc-app .cc-fallback-tip{
+ font-size:12.5px;
+ color:var(--gold);
+ background:color-mix(in srgb,var(--gold),transparent 88%);
+ padding:8px 10px;
+ border-radius:10px;
+ margin-bottom:8px;
+ line-height:1.45;
+}
+#cc-app .cc-summary-stats{
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:6px;
+ margin-bottom:10px;
+}
+#cc-app .cc-stat-box{
+ background:var(--panel);
+ border-radius:10px;
+ padding:6px 4px;
+ text-align:center;
+ min-width:0;
+}
+#cc-app .cc-stat-box b{display:block;font-size:16px;font-variant-numeric:tabular-nums}
+#cc-app .cc-stat-box span{
+ display:block;
+ font-size:11px;
+ color:var(--soft);
+ overflow-wrap:anywhere;
+}
+#cc-app .cc-pause-divider{
+ margin:14px 0 10px;
+ padding-top:12px;
+ border-top:1px dashed var(--edge);
+}
+
+/* Processed List View */
+#cc-app .cc-done-wrap{display:grid;gap:14px}
+#cc-app .cc-group-head{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ font-size:12.5px;
+ font-weight:640;
+ color:var(--pen);
+ margin-bottom:6px;
+ padding-bottom:4px;
+ border-bottom:1px solid color-mix(in srgb,var(--edge),transparent 35%);
+}
+#cc-app .cc-group-count{
+ flex:none;
+ font-size:11.5px;
+ font-weight:520;
+ color:var(--soft);
+ font-variant-numeric:tabular-nums;
+}
+#cc-app .cc-done-list{display:grid;gap:8px}
+#cc-app .cc-done-item{
+ background:var(--desk);
+ border:1px solid var(--edge);
+ border-radius:13px;
+ padding:10px 12px;
+ display:grid;
+ gap:6px;
+}
+#cc-app .cc-done-top{
+ display:flex;
+ align-items:flex-start;
+ justify-content:space-between;
+ gap:8px;
+}
+#cc-app .cc-done-title{
+ font-size:14px;
+ font-weight:600;
+ line-height:1.35;
+ color:var(--pen);
+}
+#cc-app .cc-done-meta{
+ display:flex;
+ flex-wrap:wrap;
+ align-items:center;
+ gap:5px;
+ font-size:11.5px;
+ color:var(--soft);
+}
+#cc-app .cc-tag{
+ display:inline-flex;
+ align-items:center;
+ padding:1px 7px;
+ border-radius:999px;
+ font-size:11px;
+ font-weight:560;
+ background:var(--panel);
+ color:var(--pen);
+}
+#cc-app .cc-tag[data-tone="0"]{background:color-mix(in srgb,#246b57,transparent 84%);color:light-dark(#1d5c4a,#9ad4be)}
+#cc-app .cc-tag[data-tone="1"]{background:color-mix(in srgb,#32567c,transparent 84%);color:light-dark(#2a4e73,#a3c7ea)}
+#cc-app .cc-tag[data-tone="2"]{background:color-mix(in srgb,#8b5234,transparent 84%);color:light-dark(#7c462b,#e3b095)}
+#cc-app .cc-tag[data-tone="3"]{background:color-mix(in srgb,#644174,transparent 84%);color:light-dark(#5a3969,#d8b3eb)}
+#cc-app .cc-tag[data-tone="4"]{background:color-mix(in srgb,#4e6632,transparent 84%);color:light-dark(#425729,#b9d993)}
+#cc-app .cc-tag[data-tone="5"]{background:color-mix(in srgb,#415268,transparent 84%);color:light-dark(#37475b,#adc5e0)}
+#cc-app .cc-restore-btn{
+ flex:none;
+ font-size:12px;
+ padding:4px 9px;
+ min-height:30px;
+ border-radius:8px;
+ background:var(--sheet);
+ border:1px solid var(--edge);
+ color:var(--jade);
+}
+
+#cc-app .cc-done-title{flex:1;min-width:0;align-self:center;overflow-wrap:anywhere}
+#cc-app .cc-done-top{align-items:center;gap:5px}
+#cc-app .cc-done-top button{flex:none;min-height:40px;padding:4px 9px}
+#cc-app .cc-done-item .cc-status-select,#cc-app .cc-done-item .cc-review-date{padding:3px 5px;min-height:38px;color:var(--pen);border:1px solid var(--edge);border-radius:8px;background:var(--sheet);max-width:100%;font-size:16px}
+#cc-lab,#cc-app .cc-desk{overflow-anchor:none}
+#cc-app #cc-list[data-open=true]{padding-inline:5px}
+#cc-app .cc-foot button,#cc-app .cc-done-top button{min-height:44px}
+#cc-app button.cc-edge{
+ position:absolute;z-index:4;right:0;top:42px;display:flex;align-items:center;justify-content:flex-end;
+ width:44px;height:78px;gap:0;padding:0;overflow:visible;background:transparent!important;touch-action:pan-y;
+ transform:none!important;user-select:none;-webkit-user-select:none;cursor:grab
+}
+#cc-app .cc-edge-grip{
+ position:absolute;right:0;width:21px;height:70px;display:flex;align-items:center;gap:6px;padding-left:4px;
+ color:var(--cream);background:linear-gradient(125deg,var(--light),var(--base));overflow:hidden;white-space:nowrap;
+ border-radius:13px 0 0 13px;box-shadow:-4px 2px 9px #081e243d,inset 1px 1px 0 #ffffff4a,inset 0 -1px 0 #0002;
+ font-size:12px;pointer-events:none;
+}
+#cc-app .cc-edge-grip i svg{height:14px;width:14px}
+#cc-app .cc-edge-grip span{overflow:hidden;text-overflow:ellipsis;padding-right:6px;opacity:0}
+#cc-app .cc-edge-grip[data-open=true] span{opacity:1}
+#cc-app .cc-sheet:has(.cc-edge) .cc-focus{padding-right:16px}
+#cc-app .cc-face:has(.cc-question){padding-right:4px}
+#cc-app[data-writing] .cc-edge{display:none}
+#cc-app button.cc-question{
+ position:relative;z-index:3;flex:none;width:44px;min-width:44px;height:44px;min-height:44px;
+ margin:-10px 0 -10px -3px;padding:0;color:inherit;border-radius:50%;touch-action:manipulation
+}
+#cc-app .cc-done-top button.cc-question{margin:-4px;font-weight:500;color:var(--soft)}
+#cc-app button.cc-question i svg{width:21px;height:21px}
+#cc-app button.cc-question[aria-expanded=true] i{border-radius:50%;background:var(--cream);color:var(--base,var(--jade))}
+#cc-app .cc-context{margin:0 0 11px;overflow-wrap:anywhere;scroll-margin-top:10px}
+#cc-app .cc-context-title{display:flex;justify-content:space-between;align-items:center}
+#cc-app .cc-context-title button{flex:none;color:var(--jade);font-size:13px}
+#cc-app .cc-context-part{padding:9px 0;border-top:1px solid var(--edge)}
+#cc-app .cc-context-part small{display:block;font-size:12px;line-height:1.6;color:var(--soft);font-weight:550}
+#cc-app .cc-context-part p{margin-top:2px;line-height:1.55;font-size:14px}
+#cc-app .cc-context-part:last-of-type p{color:var(--jade);font-weight:550}
+#cc-app .cc-context-source{font-size:11px;line-height:1.55;color:var(--soft)}
+#cc-app[data-writing] .cc-context{display:none}
+
+#cc-app #cc-list[data-open=true]{max-height:var(--tray-limit,449px);overflow:auto;overscroll-behavior:contain}
+#cc-app :is(.cc-face-shelf,.cc-face-badge,.cc-row-shelf,.cc-row-type){max-width:28%;overflow:hidden;text-overflow:ellipsis}
+#cc-app .cc-done-item{min-width:0;grid-template-columns:minmax(0,1fr)}
+#cc-app .cc-done-item .cc-inline-note{margin:0}
+#cc-app .cc-done-top .cc-question{background:var(--panel);color:var(--pen)}
+#cc-app .cc-context-source{display:block;white-space:pre-wrap}
+#cc-app .cc-context-part p{white-space:pre-wrap}
+#cc-app .cc-cover h2{font-size:clamp(19px,5.5cqw,23px)}
+#cc-app .cc-cover{padding:14px 16px 16px}
+#cc-app .cc-focus{margin-top:9px}
+#cc-app .cc-details{padding:14px 15px 13px}
+#cc-app .cc-moves button span{white-space:normal;overflow-wrap:anywhere}
+#cc-app[data-writing] .cc-note:focus{height:var(--note-height,106px)!important}
+#cc-app[data-writing] .cc-writing-head{margin:0 0 6px;padding:0 6px}
+#cc-app[data-writing] .cc-done-wrap{gap:0}
+#cc-app .cc-sheet:has(.cc-edge) .cc-calm{padding-right:28px}
+
+/* Empty / Calm State */
+#cc-app .cc-calm{
+ margin:auto;
+ padding:18px 8px;
+ text-align:center;
+ display:grid;
+ justify-items:center;
+ gap:12px;
+}
+#cc-app .cc-calm h3{font-size:18px;font-weight:630}
+#cc-app .cc-calm p{font-size:13px;color:var(--soft);max-width:26em;line-height:1.55}
+#cc-app .cc-calm-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+
+/* Bottom Controls & Footer */
+#cc-app .cc-foot{
+ display:flex;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:2px;
+ color:var(--soft);
+ font-size:12px;
+ padding:2px 0 0;
+ font-variant-numeric:tabular-nums;
+}
+#cc-app #cc-index{min-width:44px;text-align:center}
+#cc-app .cc-foot button{min-width:34px;font-size:12.5px;padding:6px 7px}
+#cc-app #cc-status{
+ overflow-wrap:anywhere;
+ color:var(--jade);
+ font-size:12.5px;
+ min-height:0;
+}
+#cc-app #cc-status:not(:empty){margin:4px 2px 4px}
+#cc-app #cc-disk{
+ font-size:11.5px;
+ color:var(--soft);
+ line-height:1.45;
+ overflow-wrap:anywhere;
+ margin:2px 2px 0;
+}
+#cc-app #cc-disk[data-error="true"]{
+ color:light-dark(#9a3e2c,#e59889);
+}
+
+/* Tilt control & toast */
+#cc-app button#cc-tilt{
+ padding-inline:6px;gap:4px;min-height:34px;color:var(--soft);
+ border-radius:10px;font-weight:530;min-width:50px;font-size:12px;
+}
+#cc-app #cc-tilt svg{flex:none;width:16px;height:16px}
+#cc-app #cc-tilt[aria-pressed="true"]{
+ color:var(--jade);box-shadow:none;background:color-mix(in srgb,var(--jade) 10%,transparent);
+}
+#cc-app #cc-tilt[data-sensor="wait"],#cc-app #cc-tilt[data-sensor="ask"]{color:var(--jade)}
+#cc-app .cc-tabs:has(#cc-tilt:not([hidden])){gap:clamp(5px,2.1cqw,11px)}
+#cc-app #cc-tilt-tip{
+ position:absolute;z-index:12;right:0;top:calc(100% + 2px);
+ max-width:100%;padding:8px 13px;background:var(--pen);color:var(--sheet);
+ box-shadow:0 4px 18px #0915252e;border-radius:12px;font-size:12px;line-height:1.45;
+ overflow-wrap:anywhere;pointer-events:none;
+}
+#cc-app #cc-tilt-tip:empty{display:none}
+
+/* No-JS Static Fallback */
+#cc-app .cc-ids{display:flex;gap:6px;flex-wrap:wrap;color:var(--soft);font-size:12px}
+#cc-app .cc-static-item{overflow-wrap:anywhere;min-width:0}
+#cc-app .cc-static-fallback{display:grid;gap:12px}
+#cc-app .cc-noscript-tip{
+ padding:10px 12px;
+ border-radius:12px;
+ background:var(--panel);
+ border:1px solid var(--edge);
+ font-size:12.5px;
+ line-height:1.5;
+}
+#cc-app .cc-noscript-tip strong{display:block;margin-bottom:4px;color:var(--pen)}
+#cc-app .cc-noscript-tip p{color:var(--soft)}
+#cc-app .cc-static-group{
+ border:1px solid var(--edge);
+ border-radius:13px;
+ padding:10px 12px;
+ background:var(--desk);
+}
+#cc-app .cc-static-group summary{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ cursor:pointer;
+ font-weight:600;
+ font-size:13.5px;
+}
+#cc-app .cc-static-gsub{font-size:11.5px;color:var(--soft);font-weight:450}
+#cc-app .cc-static-list{display:grid;gap:10px;margin-top:10px}
+#cc-app .cc-static-item{
+ padding:10px;
+ border-radius:10px;
+ background:var(--sheet);
+ border:1px solid var(--edge);
+ display:grid;
+ gap:5px;
+ font-size:13px;
+ line-height:1.5;
+}
+#cc-app .cc-static-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#cc-app .cc-static-head h4{font-size:14px;font-weight:620}
+#cc-app .cc-static-badge{
+ font-size:11px;
+ padding:2px 7px;
+ border-radius:999px;
+ background:var(--panel);
+ color:var(--soft);
+ max-width:42%;
+ overflow-wrap:anywhere;
+}
+#cc-app .cc-error-fallback{display:grid;gap:10px;padding:6px 2px}
+#cc-app .cc-error-fallback pre{
+ margin:0;
+ padding:10px;
+ border-radius:10px;
+ background:var(--panel);
+ overflow-x:auto;
+ font-size:12px;
+}
+
+@container wallet (width < 395px){
+ #cc-app .cc-head{gap:5px;flex-wrap:wrap}
+ #cc-app .cc-head .cc-space,#cc-app #cc-copy-btn i{display:none}
+ #cc-app .cc-head h1{font-size:15px;flex:1 1 94px}
+ #cc-app #cc-copy-btn{margin-left:auto;padding-inline:9px}
+ #cc-app .wf-mark{width:70px;height:60px}
+ #cc-app #cc-spread{padding-inline:4px}
+ #cc-app .cc-focus{margin-top:10px}
+ #cc-app .cc-tabs{gap:6px;flex-wrap:wrap}
+ #cc-app .cc-moves button{font-size:12px;padding:7px 2px}
+ #cc-app{--gap:42px}
+}
+@container wallet (width < 330px){
+ #cc-app .cc-logo{display:none}
+ #cc-app .wf-mark{width:56px;height:52px}
+ #cc-app button#cc-tilt{padding-inline:2px;gap:3px;min-width:42px}
+ #cc-app .cc-tabs:has(#cc-tilt:not([hidden])){gap:4px}
+ #cc-app .cc-tabs button{padding-inline:1px}
+ #cc-app #cc-spread{padding-inline:2px}
+}
+@container wallet (width < 292px){
+ #cc-app #cc-tilt span{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+ #cc-app .cc-sheet[data-wf-surface]{rotate:none}
+}
+/* Surface material. The host owns the card's transform, content and gesture hit testing. */
+[data-wf-surface]{
+  --wf-hue:#174058;
+  --wf-deep:#0b1624;
+  --wf-accent:#89d0ff;
+  --wf-power:1;
+  --wf-x:68%; --wf-y:34%;
+  --wf-scroll:0%; --wf-fall:0%; --wf-slant:0deg;
+  --wf-glow:0; --wf-axis:113deg; --wf-lift:0; --wf-rotate:0 1 0 0deg;
+  --wf-shadow-x:0px; --wf-shadow-y:7px; --wf-blur:17px;
+  --wf-ink:light-dark(#fff,#f8fcff);
+  rotate:var(--wf-rotate);
+}
+[data-wf-surface] [data-wf-cover]{
+  position:relative;overflow:hidden;isolation:isolate;color:var(--wf-ink);
+}
+[data-wf-cover] .wf-finish,
+[data-wf-cover] .wf-finish>i{
+  position:absolute;display:block;inset:0;overflow:hidden;
+  pointer-events:none;user-select:none;-webkit-user-select:none;
+}
+[data-wf-cover] .wf-finish{
+  z-index:-1;
+  background:
+    linear-gradient(160deg,#ffffff19,transparent 33%,#0000001e 75%,#ffffff10),
+    radial-gradient(ellipse 107% 122% at 7% -12%,var(--wf-hue),transparent 90%),
+    linear-gradient(118deg,var(--wf-deep) 12%,var(--wf-hue) 145%);
+}
+[data-wf-cover] .wf-finish>.wf-halo{
+  opacity:calc(var(--wf-power) * (.54 + var(--wf-lift) * .26));
+  background:
+    radial-gradient(ellipse 44% 77% at var(--wf-x) var(--wf-y),#ffffffe0 0%,#eeffff54 17%,#eaffff17 51%,transparent 83%),
+    radial-gradient(ellipse 67% 112% at 115% 16%,color-mix(in srgb,var(--wf-accent) 56%,transparent),transparent 80%);
+}
+[data-wf-cover] .wf-finish>.wf-film{
+  inset:-62% -42%;overflow:visible;
+  background:
+    radial-gradient(ellipse 44% 93% at 43% 82%,transparent 28%,#53bde51c 36%,#8bfff846 39%,#fffbc445 42%,#ffa5c745 45%,#9792ff21 50%,transparent 53%),
+    linear-gradient(131deg,transparent 28%,#7adaff17 32%,#93f6ff39 37%,#fff1 42%,transparent 45%,#959aff37 51%,#bf8df959 53%,#f8bac455 55%,#fff7d778 57%,#a7ffdf69 59%,#79ddff4f 62%,#7aa3ff17 66%,transparent 69%);
+  opacity:calc(var(--wf-power) * (.53 + var(--wf-lift) * .35 + var(--wf-glow) * .15));
+  transform:translate3d(var(--wf-scroll),var(--wf-fall),0) rotate(var(--wf-slant));
+}
+[data-wf-cover] .wf-finish>.wf-dots{
+  /* The tiny apertures stay attached to the card. Only light moves underneath them. */
+  mask-image:radial-gradient(circle closest-side,#000 39%,#0009 55%,transparent 70%);
+  -webkit-mask-image:radial-gradient(circle closest-side,#000 39%,#0009 55%,transparent 70%);
+  -webkit-mask-size:3px 3px;mask-size:3px 3px;
+  background:
+    linear-gradient(128deg,transparent 9%,#dae4ff36 23%,transparent 40%),
+    radial-gradient(ellipse 34% 116% at var(--wf-x) var(--wf-y),#fff 3%,#fff8 22%,transparent 79%);
+  opacity:calc(var(--wf-power) * (.56 + var(--wf-lift) * .25 + var(--wf-glow) * .12));
+}
+[data-wf-cover] .wf-dots::before{
+  content:"";position:absolute;inset:-65% -42%;
+  background:
+    radial-gradient(ellipse 44% 93% at 43% 82%,transparent 28%,#69ceff45 33%,#51cfffcb 36%,#78fff1ef 39%,#fff7b4ed 41%,#ffb6cbef 43%,#be9cffef 46%,#7795ffa3 49%,transparent 55%),
+    linear-gradient(125deg,transparent 22%,#9685ff88 37%,#dcb4ffb2 42%,#e8fac35f 45%,#8affd24f 50%,#57d7ff6e 53%,#9ec4ff8c 61%,#f9e0ee7e 68%,transparent 74%);
+  transform:translate3d(var(--wf-scroll),var(--wf-fall),0) rotate(var(--wf-slant));
+}
+[data-wf-cover] .wf-finish>.wf-shine{
+  inset:-72% -46%;
+  transform:translate3d(calc((var(--wf-x) - 68%) * .48),calc((var(--wf-y) - 34%) * .2),0) rotate(calc(var(--wf-slant) * .55));
+  background:
+    radial-gradient(ellipse 47% 65% at 63% 6%,transparent 63%,#cbffec29 69%,#fff9 72%,#cbedff32 73%,transparent 77%),
+    linear-gradient(121deg,transparent 29%,#c8e8ff1a 38%,#eef1ff42 41%,#f6fff717 45%,transparent 49%,
+      transparent 53%,#ffffff15 56%,#fff7 58%,#fff1 59%,transparent 67%);
+  opacity:calc(var(--wf-power) * (.37 + var(--wf-lift) * .38 + var(--wf-glow) * .21));
+}
+[data-wf-cover] .wf-finish>.wf-shade{
+  background:
+    radial-gradient(ellipse 59% 93% at 12% 79%,color-mix(in srgb,var(--wf-deep) 88%,transparent),transparent 93%),
+    linear-gradient(96deg,#040d195c 0%,#040f1b61 35%,#07132248 58%,#07132207 79%),
+    linear-gradient(to bottom,#050b1b56,#09102148 21%,transparent 48%,#0006 142%);
+}
+[data-wf-cover] .wf-finish>.wf-tip{
+  background:
+    radial-gradient(ellipse 17% 42% at var(--wf-x) var(--wf-y),#fffa,#e9fff925 44%,transparent 92%),
+    radial-gradient(ellipse 34% 6% at var(--wf-x) 0%,#fff8,transparent 89%);
+  opacity:calc(var(--wf-power) * var(--wf-lift) * .50);
+  -webkit-mask-image:linear-gradient(90deg,#0004 27%,#0007 54%,black 86%);
+  mask-image:linear-gradient(90deg,#0004 27%,#0007 54%,black 86%);
+}
+[data-wf-cover] .wf-finish::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;
+  box-shadow:inset 0 1px 0 #fff6,inset 1px 0 0 #fff3,inset 0 -1px 0 #0004;
+  background:radial-gradient(ellipse 36% 120% at var(--wf-x) var(--wf-y),#fff,#acfbff8c,transparent 91%);
+  padding:1.15px;pointer-events:none;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  mask-composite:exclude;
+}
+[data-wf-cover] .wf-finish{border-radius:inherit}
+/* Three foil cards drawn with CSS. The mark also works with motion disabled. */
+.wf-mark{
+  position:relative;flex:none;display:block;width:84px;height:68px;isolation:isolate;
+  pointer-events:none;user-select:none;
+  transform:translate3d(var(--wf-dx,0),var(--wf-dy,0),0);
+  filter:drop-shadow(0 4px 4px #03192c59);
+}
+.wf-mark::before,.wf-mark::after,.wf-mark i{
+  content:"";position:absolute;left:20%;top:31%;width:60%;aspect-ratio:1;
+  border-radius:17%;border:2px solid #c5faff;
+  transform:scaleY(.54) rotate(45deg);
+  background:linear-gradient(135deg,#557a9b,#203552 72%,#b6edf6);
+}
+.wf-mark i{top:15%;border-color:#ffe3fa;background:linear-gradient(135deg,#c0f3ed,#476c92 74%,#c7e5ff)}
+.wf-mark::after{
+  top:-1%;border-color:#eaffff;
+  background:linear-gradient(115deg,#fff0d4,#a0eff2 22%,#9cbef2 40%,#fafdfa 55%,#e0bdf6 72%,#a3f4e7);
+  background-size:150% 100%;background-position:var(--wf-x,68%) center;
+  box-shadow:inset 0 0 0 5px #eaffff55,inset 0 0 0 7px #19336855;
+}
+@media (prefers-reduced-motion:reduce){
+ [data-wf-surface]{rotate:none}
+ [data-wf-cover] .wf-finish,[data-wf-cover] .wf-finish>*{animation:none!important;transition:none!important}
+}
+@supports not (mask-composite:exclude){
+ [data-wf-cover] .wf-finish::after{background:none}
+}
+@supports not (mask-size:3px 3px){
+ [data-wf-cover] .wf-dots{display:none!important}
+}
+
+/* Optional header stack. Its children retain their original shape, text and tap targets.
+   Only ::after is reserved for the printed foil. One shared light moves behind the dots. */
+[data-wf-field]>*{
+  --wf-phase:0%;
+  --wf-at:clamp(20%,calc(24% + var(--wf-x,68%) * .68 + var(--wf-phase) + var(--wf-pan,0%)),95%);
+  --wf-light-y:calc(2px + var(--wf-y,34%) * .42);
+  --wf-sheen:calc(var(--wf-power,1) * (.36 + .20 * var(--wf-lift,0) + .12 * var(--wf-glow,0)));
+  position:relative;isolation:isolate;
+}
+[data-wf-field]>:nth-child(6n+1){--wf-phase:-7%}
+[data-wf-field]>:nth-child(6n+2){--wf-phase:-3%}
+[data-wf-field]>:nth-child(6n+3){--wf-phase:1%}
+[data-wf-field]>:nth-child(6n+4){--wf-phase:5%}
+[data-wf-field]>:nth-child(6n+5){--wf-phase:4%}
+[data-wf-field]>:is(:active,:focus-visible,[aria-current=true]){--wf-sheen:calc(var(--wf-power,1) * .70)}
+[data-wf-field]>[data-wf-near]{
+  --wf-sheen:calc(var(--wf-power,1) * .89);
+  --wf-at:clamp(16%,calc(7% + var(--wf-x,68%) * .91),96%);
+}
+[data-wf-field]>*::after{
+  content:"";position:absolute;inset:0 0 var(--wf-overlap,0px);z-index:-1;
+  border-radius:inherit;pointer-events:none;
+  opacity:var(--wf-sheen);
+  background:
+    radial-gradient(ellipse 24% 68px at var(--wf-at) var(--wf-light-y),#fffffff2 1%,#e6f1ff29 61%,transparent 92%),
+    linear-gradient(var(--wf-axis,117deg),
+      transparent calc(var(--wf-at) - 33%),#6fbbf742 calc(var(--wf-at) - 23%),
+      #96e8ffbf calc(var(--wf-at) - 16%),#cdb2ff94 calc(var(--wf-at) - 10%),
+      #ffb1ccab calc(var(--wf-at) - 5%),#fff3b1bd calc(var(--wf-at) - 1%),
+      #a8ffdecb calc(var(--wf-at) + 4%),#83d9ffea calc(var(--wf-at) + 8%),
+      #9385ff7d calc(var(--wf-at) + 14%),transparent calc(var(--wf-at) + 25%));
+  -webkit-mask:radial-gradient(circle closest-side,#000 36%,#0008 55%,transparent 73%) 0 0/3px 3px;
+  mask:radial-gradient(circle closest-side,#000 36%,#0008 55%,transparent 73%) 0 0/3px 3px;
+}
+@supports not (mask-size:3px 3px){
+  [data-wf-field]>*::after{opacity:.14}
+}
+</style>
+</head>
+<body data-mode="offline">
+<main id="cc-lab">
+ <section id="cc-app" aria-label="通用筛选卡包 · 空白示例">
+  <noscript><style>
+   #cc-app :is(#cc-locale,#cc-copy-btn,#cc-progress,.cc-shelves,.cc-tabs,.cc-foot){display:none}
+  </style></noscript>
+  <header class="cc-head">
+   <svg aria-hidden="true" class="cc-logo" viewBox="0 0 40 40" fill="none">
+    <defs>
+     <linearGradient id="cc-navy" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#597ca8"/><stop offset="1" stop-color="#152e51"/></linearGradient>
+     <linearGradient id="cc-flap" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#87a6c5"/><stop offset=".5" stop-color="#395b88"/><stop offset="1" stop-color="#203c60"/></linearGradient>
+    </defs>
+    <path fill="url(#cc-navy)" d="M2 13Q2 8 8 8h24q6 0 6 6v16q0 6-6 6H8q-6 0-6-6z"/>
+    <rect x="6" y="7" width="25" height="18" rx="3" transform="rotate(-10 6 7)" fill="#feedd2"/>
+    <rect x="9" y="9" width="26" height="19" rx="3" fill="#afc9e9"/>
+    <rect x="6" y="13" width="28" height="15" rx="2" fill="#fffaf1"/>
+    <path d="M2 15Q20 23 38 15v15q0 6-6 6H8q-6 0-6-6z" fill="url(#cc-flap)" stroke="#294766" stroke-width=".6"/>
+    <circle cx="20" cy="25" r="2.5" fill="#eeddbd"/>
+   </svg>
+   <h1>通用筛选卡包 · 空白示例</h1>
+   <button type="button" id="cc-locale"><span lang="zh">中</span> / <span lang="en">EN</span></button>
+   <span id="cc-progress" class="cc-progress" role="status">已处理 0/4</span>
+   <span class="cc-space"></span>
+   <button type="button" id="cc-copy-btn"><i data-ic="copy"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h10v11H9zM5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></i><span>复制回执</span></button>
+  </header>
+  <p class="cc-subtitle">滑动卡头或点选下方按钮，筛完后复制回执。</p>
+  <div class="cc-shelves" role="group" aria-label="货架筛选">
+   <button type="button" class="cc-pill" data-shelf="all" data-tone="all" aria-pressed="true">全部 (4)</button>
+   <button type="button" class="cc-pill" data-shelf="inbox" data-tone="0" aria-pressed="false">待评估 (2)</button>
+   <button type="button" class="cc-pill" data-shelf="build" data-tone="1" aria-pressed="false">方案项 (1)</button>
+   <button type="button" class="cc-pill" data-shelf="ops" data-tone="2" aria-pressed="false">维护项 (1)</button>
+  </div>
+
+  <div class="cc-tabs" role="group" aria-label="视图切换">
+   <button type="button" id="cc-tab-pending" aria-pressed="true"><b>待筛选</b> <span>4</span></button>
+   <button type="button" id="cc-tab-done" aria-pressed="false"><b>已处理</b> <span>0</span></button>
+   <span class="cc-space"></span>
+   <button type="button" id="cc-spread" aria-expanded="false">总览</button>
+  </div>
+
+  <div class="cc-desk">
+   <div id="cc-list" role="group" aria-label="堆叠卡头"></div>
+   <article class="cc-sheet cc-wallet" id="cc-sheet">
+    <div class="cc-static-fallback">
+     <div class="cc-noscript-tip" role="note">
+      <strong>当前预览环境未启用脚本，四向滑动与交互按钮暂不生效</strong>
+      <p>以下为「通用筛选卡包 · 空白示例」静态清单（共 4 张）。请在启用脚本的浏览器中打开、筛选并复制完整回执，交给「示例工作台」核账。</p>
+     </div>
+     <details class="cc-static-group" data-tone="0" open>
+      <summary><span class="cc-static-gname">待评估 · 2 张</span><span class="cc-static-gsub">静态清单</span></summary>
+      <div class="cc-static-list">
+       <div class="cc-static-item" data-static-id="demo-01">
+        <div class="cc-static-head"><h4>[demo-01] 梳理文档目录与快速上手页</h4><span class="cc-static-badge">单卡</span></div>
+        <p>第一轮筛选 · 示例事项</p>
+        <p class="cc-static-val"><b>事项摘要：</b>把分散的说明合成一页，方便新成员快速上手。</p>
+        <p class="cc-static-pre"><b>当前前提：</b>现有草稿使用了不同的术语和命令示例。</p>
+        <p class="cc-static-adv"><b>参考建议：</b>先写一个可以直接运行的示例。请新成员照着操作一遍，补齐遗漏的步骤，再整理进阶章节。</p>
+        <div class="cc-ids"><span class="cc-id-chip">SAMPLE-001</span><span class="cc-tag-chip">#文档</span><span class="cc-tag-chip">#入门</span></div>
+       </div>
+       <div class="cc-static-item" data-static-id="demo-04">
+        <div class="cc-static-head"><h4>[demo-04] 评估离线音频方案</h4><span class="cc-static-badge">观察</span></div>
+        <p class="cc-static-val"><b>事项摘要：</b>探索在独立离线卡包中按需挂载本地短音频讲解，供不方便盯屏时听卡。</p>
+        <p class="cc-static-pre"><b>当前前提：</b>内嵌沙箱容器通常限制音频播放，语音挂点仅适用于独立浏览器打开的离线形态。</p>
+        <p class="cc-static-adv"><b>参考建议：</b>建议改期再看：先稳定文字筛选与回执核账主链路，后续有离线听卡需求再按需挂载。</p>
+        <div class="cc-ids"><span class="cc-id-chip">SAMPLE-005</span><span class="cc-tag-chip">#离线扩展</span><span class="cc-tag-chip">#待评估</span></div>
+       </div>
+      </div>
+     </details>
+     <details class="cc-static-group" data-tone="1" open>
+      <summary><span class="cc-static-gname">方案项 · 1 张</span><span class="cc-static-gsub">静态清单</span></summary>
+      <div class="cc-static-list">
+       <div class="cc-static-item" data-static-id="demo-02">
+        <div class="cc-static-head"><h4>[demo-02] 增加自定义主题色板预设</h4><span class="cc-static-badge">方案</span></div>
+        <p class="cc-static-val"><b>事项摘要：</b>为不同业务线的筛选卡包提供多套低饱和默认配色，减少手工调色。</p>
+        <p class="cc-static-pre"><b>当前前提：</b>现有三套基础低饱和色板已能覆盖常见分组，扩展色板需兼顾深浅模式对比度。</p>
+        <p class="cc-static-adv"><b>参考建议：</b>建议先深聊：确认是否只保留 6 套受控色板，避免自由配色破坏无障碍可读性。</p>
+        <div class="cc-ids"><span class="cc-id-chip">SAMPLE-002</span><span class="cc-id-chip">SAMPLE-003</span><span class="cc-tag-chip">#视觉</span><span class="cc-tag-chip">#无障碍</span></div>
+       </div>
+      </div>
+     </details>
+     <details class="cc-static-group" data-tone="2" open>
+      <summary><span class="cc-static-gname">维护项 · 1 张</span><span class="cc-static-gsub">静态清单</span></summary>
+      <div class="cc-static-list">
+       <div class="cc-static-item" data-static-id="demo-03">
+        <div class="cc-static-head"><h4>[demo-03] 定期静态合规与脱敏巡检</h4><span class="cc-static-badge">巡检</span></div>
+        <p class="cc-static-val"><b>事项摘要：</b>在每次模板发版前自动跑单测与关键词脱敏扫描，防外链或敏感路径混入。</p>
+        <p class="cc-static-pre"><b>当前前提：</b>本地零依赖单测脚本已就位，只需明确发版前必跑的校验命令清单。</p>
+        <p class="cc-static-adv"><b>参考建议：</b>建议优先推进：将单测与脱敏检查写入发版核对清单，作为每次构建后的固定门禁。</p>
+        <div class="cc-ids"><span class="cc-id-chip">SAMPLE-004</span><span class="cc-tag-chip">#质量</span><span class="cc-tag-chip">#自动化</span></div>
+       </div>
+      </div>
+     </details>
+    </div>
+   </article>
+  </div>
+
+  <footer class="cc-foot">
+   <button type="button" id="cc-prev" aria-label="上一张"><i data-ic="left"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></i></button>
+   <span id="cc-index">1 / 4</span>
+   <button type="button" id="cc-next" aria-label="下一张"><i data-ic="right"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></i></button>
+   <span class="cc-space"></span>
+   <button type="button" id="cc-pause" aria-label="进度备份，导出或粘贴恢复">进度备份</button>
+   <button type="button" id="cc-undo" aria-label="撤销上一步" disabled>撤销</button>
+   <button type="button" id="cc-reset" aria-label="重置本批次进度" disabled>重置</button>
+  </footer>
+  <div id="cc-status" role="status" aria-live="polite"></div>
+  <div id="cc-disk" aria-live="polite"></div>
+  <template id="cc-glyph"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path/></svg></template>
+ </section>
+</main>
+<script>
+
+(() => {
+const DECK = {"locale":"zh","translations":{"zh":{"fields":{"summary":"事项摘要","premise":"当前前提","advice":"参考建议","notePlaceholder":"选填：补充约束、修改方向或排期说明…"},"notes":{"right":"执行备注","left":"复看条件","up":"讨论焦点","down":"归档原因"},"footer":"仅本地筛选生成文本；须由用户主动复制并贴回给目标应用，经 parse_receipt.py 核账后方可进入下一步，不会因滑卡或本地保存自动触发任何外部写入。"},"en":{"fields":{"summary":"事项摘要","premise":"当前前提","advice":"参考建议","notePlaceholder":"选填：补充约束、修改方向或排期说明…"},"notes":{"right":"执行备注","left":"复看条件","up":"讨论焦点","down":"归档原因"},"footer":"Local review only. Copy this receipt manually and verify it with parse_receipt.py before taking action. No results are sent automatically."}},"schemaVersion":"1.0","app":"demo","appLabel":"示例工作台","batch":"demo-batch-01","version":"v1","storageKey":"deck.demo.demo-batch-01.v1","title":"通用筛选卡包 · 空白示例","subtitle":"滑动卡头或点选下方按钮，筛完后复制回执。","fieldLabels":{"summary":"事项摘要","premise":"当前前提","advice":"参考建议","notePlaceholder":"选填：补充约束、修改方向或排期说明…"},"receiptFooterNote":"仅本地筛选生成文本；须由用户主动复制并贴回给目标应用，经 parse_receipt.py 核账后方可进入下一步，不会因滑卡或本地保存自动触发任何外部写入。","finish":{"enabled":true,"tilt":true,"intensity":1.0,"maxDegrees":3.1,"sensorTimeout":3600},"shelves":[{"id":"inbox","label":"待评估","tone":0},{"id":"build","label":"方案项","tone":1},{"id":"ops","label":"维护项","tone":2}],"actions":{"right":{"key":"right","directionLabel":"右滑","label":"优先推进","stamp":"优先推进","description":"同意纳入本轮执行清单，按卡面建议或补充备注进入下一步。","groupTitle":"优先推进","noteLabel":"执行备注","confirm":false,"askDate":false},"left":{"key":"left","directionLabel":"左滑","label":"改期再看","stamp":"改期再看","description":"当前条件未齐或优先级靠后，可在备注里写明复看条件。","groupTitle":"改期再看","noteLabel":"复看条件","confirm":false,"askDate":false},"up":{"key":"up","directionLabel":"上滑","label":"先深聊","stamp":"先深聊","description":"方向有价值但关键边界尚未敲定，贴回回执后单独展开方案讨论。","groupTitle":"先深聊","noteLabel":"讨论焦点","confirm":false,"askDate":false},"down":{"key":"down","directionLabel":"下滑","label":"暂归档","stamp":"松开归档","description":"本轮暂不投入精力，归档留痕减负，后续有需要仍可重新启用。","groupTitle":"暂归档","noteLabel":"归档原因","confirm":false,"askDate":false}},"cards":[{"id":"demo-01","shelf":"inbox","title":"梳理文档目录与快速上手页","premise":"现有草稿使用了不同的术语和命令示例。","advice":"先写一个可以直接运行的示例。请新成员照着操作一遍，补齐遗漏的步骤，再整理进阶章节。","subtitle":"第一轮筛选 · 示例事项","summary":"把分散的说明合成一页，方便新成员快速上手。","badge":"单卡","sourceIds":["SAMPLE-001"],"tags":["文档","入门"]},{"id":"demo-02","shelf":"build","title":"增加自定义主题色板预设","premise":"现有三套基础低饱和色板已能覆盖常见分组，扩展色板需兼顾深浅模式对比度。","advice":"建议先深聊：确认是否只保留 6 套受控色板，避免自由配色破坏无障碍可读性。","summary":"为不同业务线的筛选卡包提供多套低饱和默认配色，减少手工调色。","badge":"方案","sourceIds":["SAMPLE-002","SAMPLE-003"],"tags":["视觉","无障碍"]},{"id":"demo-03","shelf":"ops","title":"定期静态合规与脱敏巡检","premise":"本地零依赖单测脚本已就位，只需明确发版前必跑的校验命令清单。","advice":"建议优先推进：将单测与脱敏检查写入发版核对清单，作为每次构建后的固定门禁。","summary":"在每次模板发版前自动跑单测与关键词脱敏扫描，防外链或敏感路径混入。","badge":"巡检","sourceIds":["SAMPLE-004"],"tags":["质量","自动化"]},{"id":"demo-04","shelf":"inbox","title":"评估离线音频方案","premise":"内嵌沙箱容器通常限制音频播放，语音挂点仅适用于独立浏览器打开的离线形态。","advice":"建议改期再看：先稳定文字筛选与回执核账主链路，后续有离线听卡需求再按需挂载。","summary":"探索在独立离线卡包中按需挂载本地短音频讲解，供不方便盯屏时听卡。","badge":"观察","sourceIds":["SAMPLE-005"],"tags":["离线扩展","待评估"]}]};
+const STORAGE_KEY = DECK.storageKey;
+const CARDS = Object.freeze(DECK.cards);
+const SHELVES = Object.freeze(DECK.shelves);
+const ACTIONS = Object.freeze(DECK.actions);
+const DIRECTIONS = Object.freeze(["right", "left", "up", "down"]);
+const RECEIPT = {"zh":{"header":"卡包回执","app":"应用：","batch":"批次：","version":"版本：","summary":"摘要：","recipient":"接收方：","date":"日期：","done":"已处理：","shelf":"货架：","review":"复看日期：","sources":"源号：","directions":{"right":"右滑","left":"左滑","up":"上滑","down":"下滑"},"empty":"无","footer":"注："},"en":{"header":"Deck receipt","app":"App: ","batch":"Batch: ","version":"Version: ","summary":"Summary: ","recipient":"Recipient: ","date":"Date: ","done":"Done: ","shelf":"Shelf: ","review":"Review date: ","sources":"Sources: ","directions":{"right":"Swipe right","left":"Swipe left","up":"Swipe up","down":"Swipe down"},"empty":"None","footer":"Note: "}};
+const VALID_ACTIONS = new Set(DIRECTIONS);
+const CARD_MAP = new Map(CARDS.map(c => [c.id, c]));
+const SHELF_MAP = new Map(SHELVES.map(s => [s.id, s]));
+const FINISH_OPTIONS = Object.freeze(DECK.finish);
+
+const q = sel => document.querySelector(sel);
+const app = q("#cc-app");
+const listEl = q("#cc-list");
+const sheet = q("#cc-sheet");
+const diskEl = q("#cc-disk");
+
+// Bind only UI copy. Never replace editable controls or write the language to progress.
+let locale = DECK.locale;
+const bindings = new WeakMap();
+const t = (zh, en) => () => locale === "en" ? en : zh;
+const read = value => typeof value === "function" ? value() : value;
+const labels = () => DECK.translations[locale];
+const field = key => () => labels().fields[key];
+const direction = dir => RECEIPT[locale].directions[dir];
+const countLabel = (count, unit, noun) =>
+  t(`${count} ${unit}`, `${count} ${noun}${count === 1 ? "" : "s"}`);
+
+function bindCopy(el, value, prop = "textContent"){
+  let entries = bindings.get(el);
+  if(typeof value === "function"){
+    if(!entries) bindings.set(el, entries = new Map());
+    entries.set(prop, value);
+  }else{
+    entries?.delete(prop);
+  }
+  if(prop === "aria-label") el.setAttribute(prop, read(value));
+  else el[prop] = read(value);
+}
+function ariaLabel(el, value){ bindCopy(el, value, "aria-label"); }
+
+const toggleLocale = q("#cc-locale");
+function switchLocale(){
+  locale = locale === "en" ? "zh" : "en";
+  document.documentElement.lang = locale === "en" ? "en" : "zh-CN";
+  app.querySelectorAll("*").forEach(el => {
+    bindings.get(el)?.forEach((value, prop) => bindCopy(el, value, prop));
+  });
+}
+toggleLocale.addEventListener("click", switchLocale);
+ariaLabel(toggleLocale, t("切换到英文 / Switch to English", "Switch to Chinese / 切换到中文"));
+ariaLabel(q(".cc-shelves"), t("货架筛选", "Filter by shelf"));
+ariaLabel(q(".cc-tabs"), t("视图切换", "Switch view"));
+bindCopy(q("#cc-tab-pending b"), t("待筛选", "Pending"));
+bindCopy(q("#cc-tab-done b"), t("已处理", "Done"));
+ariaLabel(q("#cc-prev"), t("上一张", "Previous card"));
+ariaLabel(q("#cc-next"), t("下一张", "Next card"));
+bindCopy(q("#cc-pause"), t("进度备份", "Backup"));
+ariaLabel(q("#cc-pause"), t("进度备份，导出或粘贴恢复", "Back up or restore progress"));
+bindCopy(q("#cc-undo"), t("撤销", "Undo"));
+ariaLabel(q("#cc-undo"), t("撤销上一步", "Undo last change"));
+bindCopy(q("#cc-reset"), t("重置", "Reset"));
+ariaLabel(q("#cc-reset"), t("重置本批次进度", "Reset this batch"));
+
+const ICON_PATHS = {
+  copy: "M9 9h10v11H9zM5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1",
+  right: "M9 6l6 6-6 6",
+  left: "M15 6l-6 6 6 6",
+  check: "M5 13l4 4L19 7",
+  clock: "M12 6v6l4 2M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z",
+  chat: "M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 3V6Z",
+  archive: "M3 6h18v4H3V6Zm2 4h14v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9Zm5 4h4",
+  undo: "M9 14L4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11",
+  reset: "M4 12a8 8 0 1 0 2.3-5.6L4 8.7M4 4v4.7h4.7",
+  x: "M6 6l12 12M18 6L6 18",
+  grid: "M4 4h7v7H4V4Zm9 0h7v7h-7V4ZM4 13h7v7H4v-7Zm9 0h7v7h-7v-7Z",
+  layers: "M12 3l9 5-9 5-9-5 9-5Zm-9 9l9 5 9-5M3 16l9 5 9-5",
+  tag: "M12 3H5v7l9 9 7-7-9-9ZM8.5 8.5h.01",
+  help: "M9.5 9a2.5 2.5 0 1 1 4.1 1.9c-.8.6-1.6 1.2-1.6 2.3M12 17.5h.01",
+  tilt: "M9 3.5l7.5 2a2 2 0 0 1 1.4 2.45l-3.15 11.7a2 2 0 0 1-2.45 1.4l-7.5-2a2 2 0 0 1-1.4-2.45L6.55 4.9A2 2 0 0 1 9 3.5ZM8 16.7l2.5.66M17.3 1.6a8 8 0 0 1 4.4 4.7M22 3.2l-.2 3.5-3.4-.7"
+};
+
+function glyph(name){
+  const wrap = document.createElement("i");
+  wrap.dataset.ic = name;
+  const icon = q("#cc-glyph").content.cloneNode(true);
+  icon.querySelector("path").setAttribute("d", ICON_PATHS[name] || ICON_PATHS.tag);
+  wrap.append(icon);
+  return wrap;
+}
+
+function node(tag, cls = "", txt = ""){
+  const el = document.createElement(tag);
+  if(cls) el.className = cls;
+  if(txt !== "") bindCopy(el, txt);
+  return el;
+}
+
+function btn(label, fn, cls = "", pic = "", aria = ""){
+  const b = node("button", cls);
+  b.type = "button";
+  if(pic) b.append(glyph(pic));
+  if(label) b.append(node("span", "", label));
+  if(aria) ariaLabel(b, aria);
+  if(fn) b.addEventListener("click", fn);
+  return b;
+}
+
+function dayOffset(days){
+  const d = new Date();
+  d.setDate(d.getDate() + days);
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const dd = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${dd}`;
+}
+
+function isRealDay(d){
+  if(typeof d !== "string" || d.startsWith("0000") || !/^\d{4}-\d{2}-\d{2}$/.test(d)) return false;
+  const parsed = new Date(d + "T00:00:00Z");
+  return Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === d;
+}
+
+function initialState(){
+  return {
+    v: "deck-state-1",
+    version: DECK.version,
+    shelf: "all",
+    tab: "pending",
+    selected: CARDS[0].id,
+    decisions: {},
+    notes: {}
+  };
+}
+
+const dup = o => JSON.parse(JSON.stringify(o));
+
+function isValidState(s){
+  if(!s || s.v !== "deck-state-1") return false;
+  if(s.shelf !== "all" && !SHELF_MAP.has(s.shelf)) return false;
+  if(s.tab !== "pending" && s.tab !== "done") return false;
+  if(!CARD_MAP.has(s.selected)) return false;
+  if(s.version !== undefined && s.version !== DECK.version) return false;
+  if(!s.decisions || typeof s.decisions !== "object" || Array.isArray(s.decisions)) return false;
+  if(!s.notes || typeof s.notes !== "object" || Array.isArray(s.notes)) return false;
+  for(const [id, rec] of Object.entries(s.decisions)){
+    if(!CARD_MAP.has(id) || !rec || typeof rec !== "object") return false;
+    if(!VALID_ACTIONS.has(rec.action)) return false;
+    if(rec.reviewDate !== undefined && rec.reviewDate !== "" && !isRealDay(rec.reviewDate)) return false;
+    if(!Number.isSafeInteger(rec.decidedAt) || rec.decidedAt < 0 ||
+       rec.decidedAt > Number.MAX_SAFE_INTEGER - CARDS.length) return false;
+  }
+  for(const [id, txt] of Object.entries(s.notes)){
+    if(!CARD_MAP.has(id) || typeof txt !== "string" || txt.length > 500) return false;
+  }
+  return true;
+}
+
+let savedRaw = null;
+let lockedStore = false;
+
+function getStorage(){
+  try{
+    return window.localStorage || null;
+  }catch{
+    return null;
+  }
+}
+
+const MEMORY_CALM_TIP = t("当前容器已禁用本地存储，已自动切换至内存模式（关闭前请复制进度或回执）", "Storage is unavailable. Copy your progress or receipt before closing.");
+
+function calmDisk(msg){
+  delete diskEl.dataset.error;
+  bindCopy(diskEl, msg);
+}
+
+function warnDisk(msg){
+  diskEl.dataset.error = "true";
+  bindCopy(diskEl, msg);
+}
+
+function loadState(){
+  const st = getStorage();
+  if(!st){
+    lockedStore = true;
+    calmDisk(MEMORY_CALM_TIP);
+    return initialState();
+  }
+  try{
+    savedRaw = st.getItem(STORAGE_KEY);
+  }catch{
+    lockedStore = true;
+    calmDisk(MEMORY_CALM_TIP);
+    return initialState();
+  }
+  if(savedRaw === null){
+    calmDisk(t(`独立存储键：${STORAGE_KEY}`, `Storage key: ${STORAGE_KEY}`));
+    return initialState();
+  }
+  try{
+    const parsed = JSON.parse(savedRaw);
+    if(!isValidState(parsed)) throw new Error("invalid");
+    parsed.version = DECK.version;
+    calmDisk(t(`已恢复本机进度（${STORAGE_KEY}）`, `Restored from this device (${STORAGE_KEY})`));
+    return parsed;
+  }catch{
+    lockedStore = true;
+    warnDisk(t("本地进度格式或版本不匹配，已保留原数据。本页进度请手动备份", "Saved progress has a different format or version. It was kept intact. Back up this session manually."));
+    return initialState();
+  }
+}
+
+let S = loadState();
+let undoStack = [];
+let mode = "card"; // card | action-right | action-left | action-up | action-down | summary | pause | reset
+let busy = false;
+let drag = null;
+let spread = false;
+let drafting = false;
+let lastRenderedCardId = null;
+
+function prefersReducedMotion(){
+  try{
+    return Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }catch{
+    return false;
+  }
+}
+
+function setStatus(msg = ""){
+  bindCopy(q("#cc-status"), msg);
+}
+
+function persist(){
+  if(lockedStore) return;
+  const st = getStorage();
+  if(!st){
+    lockedStore = true;
+    calmDisk(MEMORY_CALM_TIP);
+    return;
+  }
+  try{
+    const currentRaw = st.getItem(STORAGE_KEY);
+    if(currentRaw !== savedRaw){
+      lockedStore = true;
+      warnDisk(t("其他标签页已更新该批次进度，本页暂停覆盖；请先复制进度或回执", "Another tab updated this batch. Saving is paused. Copy your progress or receipt."));
+      return;
+    }
+    const next = JSON.stringify(S);
+    st.setItem(STORAGE_KEY, next);
+    if(st.getItem(STORAGE_KEY) !== next) throw new Error("verify-failed");
+    savedRaw = next;
+    calmDisk(t(`已自动保存至本机（${STORAGE_KEY}）`, `Saved on this device (${STORAGE_KEY})`));
+  }catch(err){
+    if(err && (err.name === "SecurityError" || err.name === "NotAllowedError" || !getStorage())){
+      lockedStore = true;
+      calmDisk(MEMORY_CALM_TIP);
+    }else{
+      warnDisk(t("本地存储写入受限，已保留当前界面状态；请及时复制进度或回执", "Could not save changes. Copy your progress or receipt before closing."));
+    }
+  }
+}
+
+function matchesShelf(card, shelf = S.shelf){
+  return shelf === "all" || card.shelf === shelf;
+}
+function isProcessed(id){
+  return Object.prototype.hasOwnProperty.call(S.decisions, id);
+}
+function pendingCards(shelf = S.shelf){
+  return CARDS.filter(c => matchesShelf(c, shelf) && !isProcessed(c.id));
+}
+function processedCards(shelf = S.shelf){
+  return CARDS.filter(c => matchesShelf(c, shelf) && isProcessed(c.id));
+}
+function totalProcessedCount(){
+  return Object.keys(S.decisions).length;
+}
+function currentCard(){
+  const list = pendingCards();
+  if(!list.length) return null;
+  return list.find(c => c.id === S.selected) || list[0];
+}
+
+// Integrate reusable stacked optical finish component (整叠光影)
+/**
+ * A surface effect only. No decision, storage, clipboard, timer polling, network, or device identity.
+ * The host passes pointer events after its own checks. Keep drag / selection in the host.
+ */
+function createWalletFinish({card,button,label,announce=()=>{},quiet=()=>false,blocked=()=>false,
+  t=zh=>zh,bindCopy=(el,value)=>{el.textContent=value},
+  ariaLabel=(el,value)=>el.setAttribute("aria-label",value),
+  ignore=target=>!!target.closest("button,input,select,textarea,a"),options={}}){
+  options={enabled:true,tilt:false,intensity:1,maxDegrees:3.1,sensorTimeout:3600,...options};
+  const limit=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
+  const zero={x:.68,y:.34,k:0};
+  let face=null,field=null,pressBox=null,source="off",hover=false,light=null;
+  let frame=0,lastTime=0,present={...zero},goal=zero;
+  let velocity,film,hot=null;
+  function resetOptics(){velocity={x:0,y:0,k:0};film={...present}}
+  resetOptics();
+  let power=options.intensity,depth=options.maxDegrees;
+  const mq=window.matchMedia?.("(prefers-reduced-motion: reduce)");
+  const reduced=()=>quiet()||mq?.matches===true;
+  const css=(key,value)=>card.style.setProperty("--wf-"+key,value);
+  const rounded=n=>Math.round(n*100)/100;
+  const attr=["x","y","glow","axis","scroll","fall","slant","lift","rotate","dx","dy","shadow-x","shadow-y","blur","power"];
+  let entry=null;
+  function draw(){
+    if(!face)return;
+    const {x,y,k}=present,u=(x-.5)*2,v=(y-.5)*2;
+    const energy=limit(Math.hypot(velocity.x,velocity.y)*.085,0,1);
+    const axis=rounded(114+(film.y-.4)*27+(x-film.x)*22)+"deg";
+    // All headers inherit one light. No per-card motion loops, observers or listeners.
+    if(field){
+      field.style.setProperty("--wf-x",rounded(100*x)+"%");
+      field.style.setProperty("--wf-y",rounded(100*y)+"%");
+      field.style.setProperty("--wf-lift",rounded(k));
+      field.style.setProperty("--wf-power",power);
+      field.style.setProperty("--wf-axis",axis);
+      field.style.setProperty("--wf-glow",rounded(energy));
+      if(face===field)return;
+    }
+    const declination=Math.hypot(u,v);
+    css("x",rounded(x*100)+"%");css("y",rounded(y*100)+"%");
+    css("axis",axis);css("glow",rounded(energy));
+    css("scroll",rounded((film.x-zero.x)*45)+"%");
+    css("fall",rounded((film.y-zero.y)*27)+"%");
+    css("slant",rounded((film.y-zero.y)*31+(x-zero.x)*10)+"deg");
+    css("lift",Math.round(k*1000)/1000);
+    css("rotate",declination>.001&&k>.005?
+      rounded(-v)+" "+rounded(u)+" 0 "+rounded(Math.min(1,declination)*k*depth)+"deg":"0 1 0 0deg");
+    css("dx",rounded(u*k*3.2)+"px");css("dy",rounded(v*k*2.1)+"px");
+    css("shadow-x",rounded(-u*k*10)+"px");css("shadow-y",rounded(7+(7-v*6)*k)+"px");
+    css("blur",rounded(17+k*11)+"px");
+  }
+  function stopFrame(){
+    if(frame)cancelAnimationFrame(frame);
+    frame=0;lastTime=0;
+  }
+  function step(now){
+    frame=0;
+    if(!face||reduced()||document.hidden){reset();return}
+    const dt=lastTime?limit(now-lastTime,4,40):16;
+    lastTime=now;
+    // Critically damped near the finger, softer on release. Film trails the specular point.
+    // Small bounded substeps keep the response consistent at 30 / 60 / 120 Hz.
+    const w=pressBox?46:goal.k===0?17:hover?31:24;
+    const count=Math.ceil(dt/8),h=dt/count/1000;
+    const damping=goal.k===0 ? .78 : .93;
+    let distance=0;
+    for(const key of ["x","y","k"]){
+      for(let i=0;i<count;i++){
+        velocity[key]+=((goal[key]-present[key])*w*w-2*damping*w*velocity[key])*h;
+        present[key]=limit(present[key]+h*velocity[key],0,1);
+      }
+      distance=Math.max(distance,Math.abs(goal[key]-present[key]),Math.abs(velocity[key])/w);
+    }
+    const follow=1-Math.exp(-dt/54);
+    for(const key of ["x","y"]){
+      film[key]+=(present[key]-film[key])*follow;
+      distance=Math.max(distance,Math.abs(present[key]-film[key]));
+    }
+    if(distance>.0015)frame=requestAnimationFrame(step);
+    else{present={...goal};resetOptics();lastTime=0}
+    draw();
+  }
+  function aim(x,y,k){
+    if(!face||reduced()||document.hidden)return;
+    goal={x:limit(x,.025,.975),y:limit(y,.06,.94),k};
+    if(!frame)frame=requestAnimationFrame(step);
+  }
+  function settle(){
+    const pt=source==="on"&&light&&!blocked()?light:zero;
+    aim(pt.x,pt.y,pt.k);
+  }
+  function pointerPoint(e,r){
+    const x=(e.clientX-r.left)/Math.max(1,r.width);
+    const y=(e.clientY-r.top)/Math.max(1,r.height);
+    return [x,y];
+  }
+  function press(e){
+    if(!face||face===field||reduced()||blocked())return;
+    hover=false;entry?.cancel();
+    pressBox=face.getBoundingClientRect();
+    const [x,y]=pointerPoint(e,pressBox);aim(x,y,1);
+  }
+  function move(e){
+    if(!pressBox)return;
+    const [x,y]=pointerPoint(e,pressBox);aim(x,y,1);
+  }
+  function release(){
+    if(!pressBox)return;
+    pressBox=null;settle();
+  }
+  function hoverMove(e){
+    if(e.pointerType!=="mouse"||e.buttons||pressBox||blocked()||reduced()||ignore(e.target))return;
+    hover=true;entry?.cancel();
+    const [x,y]=pointerPoint(e,face.getBoundingClientRect());aim(x,y,.8);
+  }
+  function highlight(target){
+    const row=target?.closest?.("[data-wf-field] > *")||null;
+    if(row===hot)return;
+    if(hot)delete hot.dataset.wfNear;
+    hot=row;
+    if(hot)hot.dataset.wfNear="";
+  }
+  function fieldMove(e){
+    if(pressBox||e.isPrimary===false||blocked()||reduced())return;
+    hover=true;
+    highlight(e.target);
+    const [x,y]=pointerPoint(e,field.getBoundingClientRect());aim(x,y,.84);
+  }
+  function fieldScroll(){
+    if(!field||face!==field||blocked()||reduced())return;
+    highlight(null);
+    // Content slides past the light during native scrolling. Do not intercept touch events.
+    field.style.setProperty("--wf-pan",rounded(Math.sin(field.scrollTop/152)*11)+"%");
+  }
+  const fieldEvents={pointermove:fieldMove,pointerdown:fieldMove,pointerup:leave,
+    pointercancel:leave,pointerleave:leave,scroll:fieldScroll};
+  function leave(){
+    highlight(null);
+    if(!hover)return;
+    hover=false;if(!pressBox)settle();
+  }
+  function reset(){
+    stopFrame();entry?.cancel();entry=null;
+    hover=false;pressBox=null;goal=zero;present={...zero};resetOptics();highlight(null);
+    if(face)draw();
+  }
+  function unmount(swapping=false){
+    if(!swapping&&source!=="off")stopSensor();
+    reset();
+    if(face&&face!==field){
+      face.removeEventListener("pointermove",hoverMove);
+      face.removeEventListener("pointerleave",leave);
+      face.querySelector(".wf-finish")?.remove();
+      delete face.dataset.wfCover;
+      attr.forEach(k=>card.style.removeProperty("--wf-"+k));
+      delete card.dataset.wfSurface;
+    }
+    if(field){
+      for(const [type,fn] of Object.entries(fieldEvents))field.removeEventListener(type,fn);
+      for(const key of ["x","y","lift","power","pan","glow","axis"])field.style.removeProperty("--wf-"+key);
+      delete field.dataset.wfField;
+    }
+    face=field=null;
+    if(button)button.hidden=true;
+  }
+  function mount(cover,arriving,group=null){
+    if((!cover&&!group)||!options.enabled){unmount();return}
+    if(face)unmount(true);
+    face=cover||group;
+    field=group;
+    if(button)button.hidden=!options.tilt;
+    if(field){
+      field.dataset.wfField="";
+      for(const [type,fn] of Object.entries(fieldEvents))field.addEventListener(type,fn,{passive:true});
+    }
+    if(source==="on"&&light&&!blocked()&&!reduced())present={...(goal=light)};
+    resetOptics();draw();
+    if(!cover){fieldScroll();return}
+    card.dataset.wfSurface="";face.dataset.wfCover="";
+    const layers=document.createElement("span");
+    layers.className="wf-finish";layers.setAttribute("aria-hidden","true");
+    for(const name of ["halo","film","dots","shine","shade","tip"]){
+      const node=document.createElement("i");node.className="wf-"+name;layers.append(node);
+    }
+    face.prepend(layers);
+    css("power",power);
+    face.addEventListener("pointermove",hoverMove);
+    face.addEventListener("pointerleave",leave);
+    if(source==="on"&&light)return;
+    if(!reduced()&&layers.animate&&!document.hidden){
+      // One short pass as a new card settles. No looping animation or foreground overlay.
+      const band=layers.querySelector(".wf-shine");
+      entry=band.animate([
+        {transform:"translate3d(-32%,6%,0) rotate(-6deg)",opacity:.1},
+        {offset:.54,transform:"translate3d(-6%,0,0) rotate(1deg)",opacity:Math.min(.91,.77*power)},
+        {offset:.81,transform:"translate3d(1.4%,0,0)",opacity:.47*power},
+        {transform:"translate3d(0,0,0)",opacity:.37*power}
+      ],{duration:arriving?425:720,easing:"cubic-bezier(.22,.61,.36,1)"});
+    }
+  }
+  // The sensor contributes only a transient relative light position. Never persist angles.
+  let timer=0,epoch=0,center=null;
+  function show(s){
+    source=s;
+    if(!button)return;
+    button.dataset.sensor=s;
+    button.setAttribute("aria-pressed",String(s==="on"));
+    button.setAttribute("aria-busy",String(s==="ask"||s==="wait"));
+    const prompts={off:t("开启手机倾斜光影","Enable tilt lighting"),ask:t("取消授权等待","Cancel permission request"),wait:t("停止校准","Stop calibration"),on:t("关闭手机倾斜光影","Disable tilt lighting")};
+    ariaLabel(button,prompts[s]);
+    if(label)bindCopy(label,({off:t("倾斜","Tilt"),ask:t("等待","Wait"),wait:t("校准","Calibrate"),on:t("已开","On")})[s]);
+  }
+  function stopSensor(message){
+    ++epoch;clearTimeout(timer);timer=0;
+    window.removeEventListener("deviceorientation",orient);
+    window.removeEventListener("orientationchange",recenter);
+    window.screen?.orientation?.removeEventListener?.("change",recenter);
+    center=null;light=null;show("off");
+    if(!pressBox&&!hover)settle();
+    if(message)announce(message);
+  }
+  function orientation(){
+    const n=window.screen?.orientation?.angle??window.orientation??0;
+    return Number.isFinite(n)?n:0;
+  }
+  function recenter(){center=null;light=null;if(!pressBox&&!hover)settle()}
+  function orient(event){
+    if(source!=="wait"&&source!=="on")return;
+    if(document.hidden||reduced()){stopSensor();return}
+    const b=event.beta,g=event.gamma,angle=orientation();
+    if(!Number.isFinite(b)||!Number.isFinite(g)||Math.abs(b)>180||Math.abs(g)>90)return;
+    if(!center||center.angle!==angle){
+      center={b,g,angle};
+      clearTimeout(timer);timer=0;
+      if(source!=="on"){show("on");announce(t("倾斜光影已开启","Tilt lighting enabled"))}
+    }
+    const clampDelta=d=>Math.sign(d)*Math.max(0,Math.abs(d)-.45);
+    const dx=clampDelta(((g-center.g+270)%180)-90);
+    const dy=clampDelta(((b-center.b+540)%360)-180);
+    const theta=angle*Math.PI/180,c=Math.cos(theta),s=Math.sin(theta);
+    const u=dx*c+dy*s,v=dy*c-dx*s;
+    const x=.57+.414*Math.tanh(u/15),y=.42+.38*Math.tanh(v/16);
+    if(light&&Math.abs(x-light.x)+Math.abs(y-light.y)<.004)return;
+    light={x,y,k:.83};
+    if(!pressBox&&!hover&&face&&!blocked())settle();
+  }
+  async function toggle(){
+    if(source!=="off"){stopSensor(t("已切回触摸光影","Touch lighting restored"));return}
+    if(!options.tilt||!face||blocked())return;
+    const unavailable=t("这里读不到手机方向，仍可触摸卡面","Orientation unavailable. Touch the card instead.");
+    if(reduced()){announce(t("已减少动态效果，保留静态卡面","Reduced motion is on. Lighting stays still."));return}
+    const turn=++epoch;
+    try{
+      const D=window.DeviceOrientationEvent;
+      if(!window.isSecureContext||!D){stopSensor(unavailable);return}
+      const policy=document.permissionsPolicy||document.featurePolicy;
+      if(policy&&typeof policy.allowsFeature==="function"&&
+        ["accelerometer","gyroscope"].some(k=>!policy.allowsFeature(k))){
+        stopSensor(unavailable);return;
+      }
+      show("ask");
+      // iOS must receive this call inside the user's click, not at startup or after a timer.
+      if(typeof D.requestPermission==="function"){
+        const grant=await D.requestPermission();
+        if(turn!==epoch)return;
+        if(grant!=="granted"){stopSensor(t("未获授权，仍可触摸卡面","Permission denied. Touch the card instead."));return}
+      }
+      if(turn!==epoch||document.hidden||reduced()){stopSensor();return}
+      show("wait");announce(t("轻转手机，正在校准","Tilt your phone gently to calibrate."));
+      window.addEventListener("deviceorientation",orient,{passive:true});
+      window.addEventListener("orientationchange",recenter);
+      window.screen?.orientation?.addEventListener?.("change",recenter);
+      timer=setTimeout(()=>{if(turn===epoch&&source==="wait")stopSensor(unavailable)},options.sensorTimeout);
+    }catch{if(turn===epoch)stopSensor(unavailable)}
+  }
+  function suspend(){stopSensor();reset()}
+  function visibility(){if(document.hidden)suspend()}
+  function changed(){if(reduced())suspend()}
+  function tune(strength,degrees){
+    power=limit(strength,.2,1.35);depth=limit(degrees,0,5);
+    if(face&&face!==field)css("power",power);
+    if(reduced())suspend();else if(face)draw();
+  }
+  function destroy(){
+    suspend();unmount();
+    button?.removeEventListener("click",toggle);
+    document.removeEventListener("visibilitychange",visibility);
+    window.removeEventListener("pagehide",suspend);
+    window.removeEventListener("blur",reset);
+    mq?.removeEventListener?.("change",changed);
+  }
+  show("off");
+  button?.addEventListener("click",toggle);
+  document.addEventListener("visibilitychange",visibility);
+  window.addEventListener("pagehide",suspend);
+  window.addEventListener("blur",reset);
+  mq?.addEventListener?.("change",changed);
+  return {mount,unmount,press,move,release,reset,tune,destroy};
+}
+
+const finishView = (() => {
+  const tilt = node("button", "cursor-interaction");
+  tilt.id = "cc-tilt";
+  tilt.type = "button";
+  tilt.hidden = true;
+  const icon = glyph("tilt");
+  const label = node("span", "", t("倾斜", "Tilt"));
+  const tip = node("div");
+  tip.id = "cc-tilt-tip";
+  tip.setAttribute("role", "status");
+  tip.setAttribute("aria-live", "polite");
+  tilt.append(icon, label);
+  q("#cc-spread").before(tilt);
+  q(".cc-tabs").append(tip);
+  let timer = 0;
+  function announce(msg){
+    clearTimeout(timer);
+    bindCopy(tip, msg);
+    if(msg) timer = setTimeout(() => { bindCopy(tip, ""); }, 3000);
+  }
+  const fx = createWalletFinish({
+    card: sheet,
+    button: tilt,
+    label,
+    announce, t, bindCopy, ariaLabel,
+    ignore: target => !!target.closest("button:not(.cc-peek),input,select,textarea,a"),
+    quiet: prefersReducedMotion,
+    blocked: () => !!writing || drafting || mode !== "card" || busy,
+    options: FINISH_OPTIONS
+  });
+  sheet.addEventListener("lostpointercapture", e => {
+    if(drag && e.pointerId === drag.id) cancelDragOnBlur();
+  });
+  sheet.addEventListener("focusin", e => {
+    if(e.target.matches("input,textarea,select")) fx.reset();
+  });
+  document.addEventListener("visibilitychange", () => {
+    if(document.hidden && drag) cancelDragOnBlur();
+  });
+  return { ...fx, announce };
+})();
+
+
+
+listEl.addEventListener("click",e=>{if(spread&&e.target===listEl)toggleOverview()});
+let landing=null;
+function arrange(before,wasOpen,locked,keyboard){
+  const changed=spread!==wasOpen;
+  let active;
+  if(spread){
+    // A fixed upper bound avoids a host iframe resizing to the height of the full deck.
+    const vv=window.visualViewport;
+    const room=window.self===window.top ? Math.min(570,Math.max(212,(vv?.height||innerHeight)-235)) : 449;
+    listEl.style.setProperty("--tray-limit",room+"px");
+    active=listEl.querySelector('[aria-current="true"]');
+    if(active)listEl.scrollTop=Math.max(0,active.offsetTop-(listEl.clientHeight-active.offsetHeight)/2);
+  }else{
+    listEl.scrollTop=0;
+    active=q(".cc-peek");
+  }
+  if(keyboard && active && (changed || document.activeElement === document.body)) active.focus({preventScroll:true});
+  if(changed){
+    const anchor=spread?q(".cc-tabs"):q(".cc-cover");
+    if(anchor&&anchor.getBoundingClientRect().top<0)anchor.scrollIntoView({block:"start",behavior:"instant"});
+  }
+  if(prefersReducedMotion()||!sheet.animate)return;
+  if(landing){landing.cancel();landing=null}
+  const rootRect=listEl.getBoundingClientRect();
+  const items=Array.from(app.querySelectorAll("[data-id]")).map(el=>[el,el.getBoundingClientRect()]);
+  const ease="cubic-bezier(.21,.8,.19,1)";
+  for(const [el,r] of items){
+    if(!r.width||spread&&(r.bottom<rootRect.top||r.top>rootRect.bottom))continue;
+    if(el===sheet&&arrivingFromEdge){
+      landing=sheet.animate([{transform:"translateX(45px) scale(.976)",opacity:.78},{offset:.68,transform:"translateX(-3px)"},{transform:"none",opacity:1}],{duration:310,easing:ease});
+      continue;
+    }
+    // A single damped landing. The edge returns to its measured position.
+    if(el===sheet&&!locked&&!spread&&before.previousCard&&before.previousCard!==el.dataset.id){
+      landing=sheet.animate([
+        {offset:0,transform:"translateY(-24px) scale(.979,.995)",opacity:.87,easing:"cubic-bezier(.24,.58,.42,1)"},
+        {offset:.46,transform:"translateY(4px) scale(1.008,.99)",opacity:1,easing:"cubic-bezier(.27,0,.35,1)"},
+        {offset:.75,transform:"translateY(-1.35px) scale(.998,1.003)",easing:"ease-out"},
+        {offset:1,transform:"none"}
+      ],{duration:370});
+      continue;
+    }
+    const prev=before.rects.get(el.dataset.id);
+    const isMain=el===sheet||el===active;
+    if(prev&&prev.width&&Math.abs(prev.top-r.top)<720){
+      const dx=prev.left-r.left, dy=prev.top-r.top;
+      if(Math.abs(dx)+Math.abs(dy)<1&&!changed)continue;
+      const from="translate("+dx+"px,"+dy+"px) scaleX("+prev.width/r.width+")";
+      el.animate([{transformOrigin:"0 0",transform:from,opacity:isMain ? .96 : .8},{transformOrigin:"0 0",transform:"none",opacity:1}],{duration:changed?345:260,easing:ease});
+    }else if(changed||(isMain&&before.rects.size)){
+      el.animate([{opacity:0,transform:"translateY(14px) scale(.96)"},{opacity:1,transform:"none"}],{duration:265,delay:spread?Math.min(85,items.findIndex(a=>a[0]===el)*12):0,fill:"backwards",easing:ease});
+    }
+  }
+  if(locked)sheet.animate([{opacity:.7,transform:"translateY(8px)"},{opacity:1,transform:"none"}],{duration:160,easing:"ease-out"});
+}
+
+// Maintain a single, stable textarea for IME composition in Safari and nested webviews.
+let writing=null, settleTimer=0;
+function endWriting(){
+  if(!writing)return;
+  clearTimeout(settleTimer);
+  app.querySelector(".cc-editing")?.classList.remove("cc-editing");
+  app.querySelector(".cc-writing-head[data-current]")?.removeAttribute("data-current");
+  writing=null;
+  delete app.dataset.writing;
+  app.style.removeProperty("--writing-room");
+  app.style.removeProperty("--note-height");
+}
+function revealNote(){
+  if(!writing||!writing.isConnected)return;
+  const vv=window.visualViewport;
+  const height=vv?.height||innerHeight||480;
+  const margin=vv?.offsetTop||0;
+  app.style.setProperty("--note-height",Math.round(Math.max(54,Math.min(132,height-116)))+"px");
+  const r=writing.getBoundingClientRect();
+  if(r.top<margin+36||r.bottom>margin+height-24||window.self!==window.top){
+    writing.scrollIntoView({block:"start",inline:"nearest",behavior:"instant"});
+  }
+}
+function installEditor(ta,card,label){
+  const head=node("div","cc-writing-head");
+  const finish=btn(t("完成输入", "Done"),()=>{ta.blur();endWriting();if(ta.isConnected)ta.scrollIntoView({block:"center",behavior:"instant"})});
+  finish.addEventListener("pointerdown",e=>e.preventDefault());
+  head.append(node("strong","",() => card.title+" · "+read(label)),finish);
+
+  ta.addEventListener("focus",()=>{
+    if(!window.matchMedia?.("(pointer:coarse)")?.matches&&window.innerWidth>540&&window.self===window.top)return;
+    landing?.cancel();
+    writing=ta;
+    ta.closest(".cc-done-item")?.classList.add("cc-editing");
+    head.dataset.current="true";
+    app.style.setProperty("--writing-room",Math.max(300,Math.min(800,app.offsetHeight-10))+"px");
+    app.dataset.writing="true";
+    requestAnimationFrame(revealNote);
+    clearTimeout(settleTimer);
+    settleTimer=setTimeout(revealNote,345);
+  });
+  ta.addEventListener("blur",()=>{
+    if(writing===ta)endWriting();
+  });
+  return head;
+}
+window.visualViewport?.addEventListener("resize",revealNote);
+window.addEventListener("resize",revealNote);
+
+// Hold the undragged card edge, not the outgoing transform or the default page top.
+let readingPoint=null;
+function rememberPosition(){
+  if(!sheet.dataset.drag||spread||mode!=="card"||busy)return;
+  const top=listEl.getBoundingClientRect().bottom;
+  readingPoint={top,height:app.offsetHeight,width:app.clientWidth};
+  app.style.minHeight=readingPoint.height+"px";
+}
+function restorePosition(){
+  if(!readingPoint)return;
+  const p=readingPoint;readingPoint=null;
+  if(!sheet.dataset.drag||p.width!==app.clientWidth){app.style.minHeight="";return}
+  // Shorter cards must not shrink the scroll range or move the host's scroll anchor.
+  const move=listEl.getBoundingClientRect().bottom-p.top;
+  if(Math.abs(move)>.5 && window.scrollY>0)window.scrollBy({top:move,behavior:"instant"});
+  const gap=p.top-listEl.getBoundingClientRect().bottom;
+  if(gap>.5)listEl.style.paddingTop=Math.min(gap,3*parseFloat(getComputedStyle(app).getPropertyValue("--gap")))+"px";
+}
+
+function latestDecision(){
+  return processedCards().sort((a,b) => S.decisions[b.id].decidedAt - S.decisions[a.id].decidedAt)[0];
+}
+
+// A separate pull tab, outside the swipe surface. Restore one item, never a whole snapshot.
+let arrivingFromEdge=false;
+function attachEdge(){
+  if(mode!=="card"||S.tab!=="pending"||spread)return;
+  const previous=latestDecision();
+  if(!previous)return;
+  const tab=btn("",null,"cc-edge cc-wallet","",t("取回上一张 · "+previous.title, "Bring back · "+previous.title));
+  tab.dataset.kind=String(SHELF_MAP.get(previous.shelf).tone);
+  bindCopy(tab, t("取回「"+previous.title+"」", "Bring back "+previous.title), "title");
+  const grip=node("span","cc-edge-grip");
+  grip.append(glyph("undo"),node("span","",previous.title));
+  tab.append(grip);
+  let touch=null,blockClick=false;
+  function takeBack(){
+    if(!tab.isConnected||writing||busy||drag||drafting||latestDecision()?.id!==previous.id||spread||S.tab!=="pending"||mode!=="card")return;
+    rememberPosition();
+    arrivingFromEdge=true;
+    restoreCard(previous);
+    arrivingFromEdge=false;
+  }
+  tab.onclick=e=>{if(!blockClick||e.detail===0)takeBack()};
+  tab.onpointerdown=e=>{
+    if(!e.isPrimary||e.button!==0||drag||busy||drafting)return;
+    e.stopPropagation();
+    blockClick=false;
+    touch={id:e.pointerId,x:e.clientX,y:e.clientY};
+    try{tab.setPointerCapture(e.pointerId)}catch{}
+  };
+  tab.onpointermove=e=>{
+    if(!touch||touch.id!==e.pointerId)return;
+    const dx=touch.x-e.clientX,dy=Math.abs(e.clientY-touch.y);
+    if(Math.abs(dx)>8||dy>8)blockClick=true;
+    const pull=dx>dy?Math.max(0,Math.min(dx*.82,146)):0;
+    grip.style.width=(21+pull)+"px";
+    grip.dataset.open=String(pull>45);
+  };
+  function release(e){
+    if(!touch||touch.id!==e.pointerId)return;
+    const dx=touch.x-e.clientX,dy=Math.abs(e.clientY-touch.y);
+    touch=null;grip.style.width="";delete grip.dataset.open;
+    if(e.type!=="pointerup"){blockClick=true;return;}
+    if(dx>=44&&dx>dy*1.5){blockClick=true;takeBack()}
+  }
+  tab.onpointerup=tab.onpointercancel=tab.onlostpointercapture=release;
+  sheet.append(tab);
+}
+
+function commit(mutator, message, animAxis = ""){
+  if(busy) return;
+  const returnFocus = sheet.contains(document.activeElement) && document.activeElement.matches(":focus-visible");
+  // Save before the exit animation so a hidden webview cannot lose the swipe.
+  const animateExit = animAxis && mode === "card" && sheet.animate && !prefersReducedMotion();
+  undoStack.push(dup(S));
+  if(undoStack.length > 40) undoStack.shift();
+  mutator();
+  mode = "card";
+  spread = false;
+  persist();
+  const finish = () => {
+    busy = false;
+    sheet.inert = false;
+    render();
+    if(returnFocus && document.activeElement === document.body){
+      (sheet.querySelector(".cc-peek,button") || q("#cc-copy-btn")).focus();
+    }
+    if(message) setStatus(message);
+  };
+  if(!animateExit){ finish(); return; }
+  busy = true;
+  sheet.inert = true;
+  const target = {
+    right: "translateX(44%) rotate(8deg)",
+    left: "translateX(-44%) rotate(-8deg)",
+    up: "translateY(-36%) scale(.96)",
+    down: "translateY(36%) scale(.96)"
+  }[animAxis];
+  try{
+    const anim = sheet.animate([
+      { transform: sheet.style.transform || "none", opacity: 1 },
+      { transform: target, opacity: 0, boxShadow: "0 17px 38px #030c2242" }
+    ], { duration: 175, easing: "ease-in" });
+    anim.onfinish = anim.oncancel = finish;
+  }catch{
+    finish();
+  }
+}
+
+function selectCard(id){
+  if(busy || mode !== "card" || drafting || !CARD_MAP.has(id)) return;
+  S.selected = id;
+  spread = false;
+  setStatus("");
+  render();
+  persist();
+}
+
+function turnCard(delta){
+  const list = pendingCards();
+  if(busy || mode !== "card" || spread || S.tab !== "pending" || list.length < 2) return;
+  const cur = currentCard();
+  const idx = cur ? list.indexOf(cur) : 0;
+  rememberPosition();
+  const next = list[(idx + delta + list.length) % list.length];
+  S.selected = next.id;
+  setStatus("");
+  render();
+  persist();
+}
+
+let panelOpener = null;
+function openMode(nextMode){
+  if(busy) return;
+  if(mode === "card") panelOpener = document.activeElement;
+  mode = nextMode;
+  spread = false;
+  render();
+  sheet.querySelector(".cc-titlebar")?.focus();
+}
+
+function backToCard(){
+  if(busy) return;
+  mode = "card";
+  render();
+  const target = panelOpener?.isConnected && panelOpener !== document.body
+    ? panelOpener : sheet.querySelector(".cc-peek") || q("#cc-copy-btn");
+  panelOpener = null;
+  target.focus();
+}
+
+function markDecision(card, actionKey, extra = {}, animAxis = ""){
+  const act = ACTIONS[actionKey];
+  const pendingBefore = pendingCards();
+  const idx = pendingBefore.findIndex(c => c.id === card.id);
+  const nextPending = pendingBefore.filter(c => c.id !== card.id);
+  const nextSelected = nextPending[idx] || nextPending[idx - 1] || nextPending[0] || null;
+  commit(() => {
+    S.decisions[card.id] = {
+      action: actionKey,
+      reviewDate: extra.reviewDate || "",
+      decidedAt: Math.max(Date.now(), ...Object.values(S.decisions).map(r => r.decidedAt + 1))
+    };
+    if(nextSelected) S.selected = nextSelected.id;
+  }, t(`已归入「${act.groupTitle}」：${card.title}`, `Moved to ${act.groupTitle}: ${card.title}`), animAxis);
+}
+
+function restoreCard(card){
+  commit(() => {
+    delete S.decisions[card.id];
+    S.selected = card.id;
+    S.tab = "pending";
+  }, t(`已恢复待筛选：${card.title}`, `Back in pending: ${card.title}`));
+}
+
+function resetAllCards(){
+  commit(() => {
+    S = initialState();
+  }, t("已重置本批次筛选进度", "Batch progress reset"));
+}
+
+function triggerAxis(card, axis){
+  if(!card || busy || writing || mode !== "card" || spread || drafting || S.tab !== "pending") return;
+  const act = ACTIONS[axis];
+  if(!act) return;
+  if(act.confirm || act.askDate){
+    openMode("action-" + axis);
+  }else{
+    rememberPosition();
+    markDecision(card, axis, {}, axis);
+  }
+}
+
+// IDs such as "constructor" are valid card names, never inherited notes.
+function noteFor(id){
+  return Object.prototype.hasOwnProperty.call(S.notes, id) ? S.notes[id] : "";
+}
+
+function buildReceiptText(){
+  const r = RECEIPT[locale];
+  const doneCount = totalProcessedCount();
+  const today = dayOffset(0);
+  const lines = [
+    `【${r.header}｜${r.app}${DECK.app}｜${r.batch}${DECK.batch}｜${r.version}${DECK.version}】`,
+    `${r.summary}${DECK.title}｜${r.recipient}${DECK.appLabel}｜${r.date}${today}｜${r.done}${doneCount} / ${CARDS.length}`,
+    ""
+  ];
+  for(const dir of DIRECTIONS){
+    const act = ACTIONS[dir];
+    lines.push(`【${direction(dir)}｜${act.groupTitle}】`);
+    const items = CARDS.filter(c => S.decisions[c.id]?.action === dir);
+    if(!items.length){
+      lines.push(r.empty);
+    }else{
+      items.forEach((c, idx) => {
+        const rec = S.decisions[c.id];
+        const shelfLabel = SHELF_MAP.get(c.shelf)?.label || c.shelf;
+        let head = `${idx + 1}. [${c.id}] ${c.title}｜${r.shelf}${shelfLabel}`;
+        if(rec.reviewDate){
+          head += `｜${r.review}${rec.reviewDate}`;
+        }
+        if(c.sourceIds && c.sourceIds.length){
+          head += `｜${r.sources}${c.sourceIds.join("、")}`;
+        }
+        lines.push(head);
+        const note = noteFor(c.id).trim();
+        if(note){
+          lines.push(`   ${labels().notes[dir]}：${note.replace(/\s*[\r\n\u0085\u2028\u2029]\s*/g, " / ")}`);
+        }
+      });
+    }
+    lines.push("");
+  }
+  lines.push(r.footer + labels().footer);
+  return lines.join("\n");
+}
+
+function packProgress(){
+  return JSON.stringify({
+    format: "deck-progress/1",
+    storageKey: STORAGE_KEY,
+    app: DECK.app,
+    batch: DECK.batch,
+    version: DECK.version,
+    cardIds: CARDS.map(c => c.id),
+    state: S
+  });
+}
+
+class ProgressError extends Error {
+  constructor(copy){ super(read(copy)); this.copy = copy; }
+}
+function unpackProgress(text){
+  if(!text || text.length > 200000) throw new ProgressError(t("进度文本为空或过长", "Progress is empty or too long."));
+  let parsed;
+  try{
+    parsed = JSON.parse(text.trim());
+  }catch{
+    throw new ProgressError(t("进度文本不是合法 JSON", "Progress is not valid JSON."));
+  }
+  if(!parsed || parsed.format !== "deck-progress/1"){
+    throw new ProgressError(t("不支持的进度格式", "Unsupported progress format."));
+  }
+  if(
+    parsed.storageKey !== STORAGE_KEY ||
+    parsed.app !== DECK.app ||
+    parsed.batch !== DECK.batch ||
+    parsed.version !== DECK.version
+  ){
+    throw new ProgressError(t(`批次或应用标识不匹配（期望 ${DECK.app}/${DECK.batch}/${DECK.version}）`, `Expected ${DECK.app}/${DECK.batch}/${DECK.version}.`));
+  }
+  if(JSON.stringify(parsed.cardIds) !== JSON.stringify(CARDS.map(c => c.id))){
+    throw new ProgressError(t("卡片清单与当前卡包不一致，已拒绝恢复", "The card list does not match this deck."));
+  }
+  if(!isValidState(parsed.state)){
+    throw new ProgressError(t("进度状态字段校验失败", "Invalid progress data."));
+  }
+  return { ...parsed.state, version: DECK.version };
+}
+
+function createNoteInput(card, placeholderText, ariaText){
+  const ta = node("textarea", "cc-note");
+  const head = installEditor(ta, card, ariaText);
+  ta.rows = 1;
+  function resizeNote(){
+    if(!ta.isConnected || writing === ta) return;
+    ta.style.height = "auto";
+    ta.style.height = Math.min(134, Math.max(48, ta.scrollHeight + 2)) + "px";
+  }
+  ta.addEventListener("input", resizeNote);
+  ta.addEventListener("blur", resizeNote);
+  requestAnimationFrame(resizeNote);
+  ta.maxLength = 400;
+  ta.value = noteFor(card.id);
+  bindCopy(ta, placeholderText, "placeholder");
+  ariaLabel(ta, () => card.title + " · " + read(ariaText));
+  ta.addEventListener("compositionstart", () => { drafting = true; });
+  ta.addEventListener("compositionend", () => {
+    drafting = false;
+    saveDraft();
+  });
+  let recorded = false;
+  ta.addEventListener("focus", () => { recorded = false; });
+  function saveDraft(){
+    const value = ta.value.trim() ? ta.value : "";
+    if(noteFor(card.id) === value) return;
+    if(!recorded){
+      undoStack.push(dup(S));
+      if(undoStack.length > 40) undoStack.shift();
+      recorded = true;
+      q("#cc-undo").disabled = false;
+    }
+    if(ta.value.trim()) S.notes[card.id] = ta.value;
+    else delete S.notes[card.id];
+    q("#cc-reset").disabled = mode !== "card" || (!totalProcessedCount() && !Object.keys(S.notes).length);
+    if(!drafting) persist();
+  }
+  ta.addEventListener("input", () => {
+    if(drafting) return;
+    saveDraft();
+  });
+  ta.addEventListener("blur", () => {
+    drafting = false;
+    saveDraft();
+  });
+  ta.addEventListener("keydown", e => {
+    if(drafting || e.isComposing || e.keyCode === 229) return;
+    if(e.key === "Escape"){
+      e.stopPropagation();
+      ta.blur();
+    }
+  });
+  return { ta, head };
+}
+
+function titleBar(text){
+  const bar = node("div", "cc-titlebar");
+  bar.tabIndex = -1;
+  bar.setAttribute("role", "group");
+  ariaLabel(bar, text);
+  bar.append(node("h3", "", text), btn("", backToCard, "", "x", t("关闭并返回", "Close and return")));
+  sheet.append(bar);
+}
+
+function contextualHelp(card, host, body){
+  const panel = node("section", "cc-context");
+  panel.id = "cc-context-" + card.id;
+  panel.hidden = true;
+  const icon = btn("", toggle, "cc-question", "help", t("查看完整信息 · " + card.title, "Details · " + card.title));
+  icon.setAttribute("aria-controls", panel.id);
+  icon.setAttribute("aria-expanded", "false");
+  const heading = node("div", "cc-context-title");
+  heading.append(node("strong", "", card.title), btn(t("收起", "Close"), toggle, "", "x"));
+  panel.append(heading);
+  for(const key of ["summary", "premise", "advice"]){
+    if(!card[key]) continue;
+    const part = node("div", "cc-context-part");
+    part.append(node("small", "", field(key)), node("p", "", card[key]));
+    panel.append(part);
+  }
+  const source = node("small", "cc-context-source");
+  bindCopy(source, () => [
+    card.subtitle,
+    [SHELF_MAP.get(card.shelf).label, card.badge, card.id].filter(Boolean).join(" · "),
+    card.sourceIds?.length && RECEIPT[locale].sources + card.sourceIds.join(locale === "en" ? ", " : "、"),
+    card.tags?.length && (locale === "en" ? "Tags: " : "标签：") + card.tags.join(locale === "en" ? ", " : "、"),
+    RECEIPT[locale].app + DECK.appLabel + " (" + DECK.app + ") · " + RECEIPT[locale].batch + DECK.batch + " · " + DECK.version,
+    locale === "en" ? "Review stays local. Send the receipt manually for verification." :
+      "仅本地筛选。主动贴回回执后，由目标应用核账再处理。"
+  ].filter(Boolean).join("\n"));
+  panel.append(source);
+  function toggle(){
+    const open = panel.hidden;
+    panel.hidden = !open;
+    icon.setAttribute("aria-expanded", String(open));
+    body.querySelectorAll(".cc-field").forEach(field => { field.hidden = open; });
+    if(!open) icon.focus({preventScroll:true});
+  }
+  host.append(icon);
+  body.append(panel);
+}
+
+function renderCardFront(card){
+  if(!card){
+    sheet.classList.remove("cc-front");
+    delete sheet.dataset.drag;
+    delete sheet.dataset.kind;
+    const calm = node("div", "cc-calm");
+    const allPending = pendingCards("all").length;
+    if(allPending === 0){
+      calm.append(
+        node("h3", "", t(`全部 ${CARDS.length} 张卡片已筛完`, `Review complete (${CARDS.length}/${CARDS.length})`)),
+        node("p", "", t(`点击下方「复制回执」生成标准回执文本，主动贴回给「${DECK.appLabel}」核账后再推进。`, `Copy the receipt and send it to ${DECK.appLabel} for verification.`))
+      );
+      const btns = node("div", "cc-calm-btns");
+      btns.append(
+        btn(t("复制回执", "Copy receipt"), () => openMode("summary"), "cc-main", "copy"),
+        btn(t("查看已处理清单", "View decisions"), () => { S.tab = "done"; render(); persist(); }, "cc-alt")
+      );
+      calm.append(btns);
+    }else{
+      const shelfLabel = SHELF_MAP.get(S.shelf)?.label || S.shelf;
+      calm.append(
+        node("h3", "", t(`「${shelfLabel}」已全部筛完`, `${shelfLabel} is complete`)),
+        node("p", "", t(`其余货架还有 ${allPending} 张待筛选卡片，可切换「全部」继续筛选或先复制当前回执。`, `Pending on other shelves: ${allPending}. View all to continue or copy a partial receipt.`))
+      );
+      const btns = node("div", "cc-calm-btns");
+      btns.append(
+        btn(t(`查看全部待筛 (${allPending})`, `View all pending (${allPending})`), () => { S.shelf = "all"; S.tab = "pending"; render(); persist(); }, "cc-main"),
+        btn(t("复制回执", "Copy receipt"), () => openMode("summary"), "cc-alt", "copy")
+      );
+      calm.append(btns);
+    }
+    sheet.append(calm);
+    return;
+  }
+
+  const shelf = SHELF_MAP.get(card.shelf) || { label: card.shelf, tone: 0 };
+  const list = pendingCards();
+  const pos = list.indexOf(card) + 1;
+
+  sheet.classList.add("cc-front");
+  sheet.dataset.drag = "true";
+  sheet.dataset.id = card.id;
+  sheet.dataset.kind = String(shelf.tone);
+
+  const cover = node("div", "cc-cover");
+  cover.append(node("div", "cc-grip"));
+
+  const face = node("div", "cc-face");
+  const emb = node("span", "cc-emblem");
+  emb.append(glyph("tag"));
+  face.append(emb, node("span", "cc-face-shelf", shelf.label));
+  if(card.badge){
+    face.append(node("span", "cc-face-badge", card.badge));
+  }
+
+  face.append(node("span", "cc-face-pos", `${pos} / ${list.length}`));
+  const details = node("div", "cc-details");
+  contextualHelp(card, face, details);
+
+  const focus = node("div", "cc-focus");
+  const leftCol = node("div");
+  leftCol.append(node("h2", "", card.title));
+  const link = card.subtitle || [shelf.label, card.badge].filter(Boolean).join(" · ");
+  leftCol.append(node("p", "cc-linkline", link));
+  const mark = node("span", "wf-mark");
+  mark.setAttribute("aria-hidden", "true");
+  mark.append(node("i"));
+  focus.append(leftCol, mark);
+
+  const peek = btn("", e => {
+    if(e.detail === 0) toggleOverview();
+  }, "cc-peek", "", t("展开卡片总览", "Open card overview"));
+  peek.setAttribute("aria-controls", "cc-list");
+  cover.append(face, focus, peek);
+
+  if(card.summary){
+    const fSum = node("div", "cc-field");
+    fSum.append(
+      node("div", "cc-label", field("summary")),
+      node("p", "cc-value", card.summary)
+    );
+    details.append(fSum);
+  }
+
+  const fPrem = node("div", "cc-field");
+  fPrem.append(
+    node("div", "cc-label", field("premise")),
+    node("p", "cc-premise", card.premise)
+  );
+  details.append(fPrem);
+
+  const fAdv = node("div", "cc-field cc-advice");
+  fAdv.append(
+    node("div", "cc-advice-label", field("advice")),
+    node("p", "cc-advice-text", card.advice)
+  );
+  details.append(fAdv);
+
+  const { ta, head } = createNoteInput(card, field("notePlaceholder"), t("卡片备注", "Card note"));
+  details.append(head, ta);
+
+  const moves = node("div", "cc-moves");
+  const iconByDir = { right: "check", left: "clock", up: "chat", down: "archive" };
+  for(const dir of ["left", "up", "down", "right"]){
+    const act = ACTIONS[dir];
+    const b = btn(
+      act.label,
+      () => triggerAxis(card, dir),
+      dir === "right" ? "cc-main" : "",
+      iconByDir[dir],
+      () => direction(dir) + (locale === "en" ? ": " : "：") + act.label
+    );
+    b.dataset.action = dir;
+    moves.append(b);
+  }
+  details.append(moves);
+
+  sheet.append(cover, details);
+}
+
+function renderActionConfirm(card, dir){
+  if(!card){ backToCard(); return; }
+  const act = ACTIONS[dir];
+  sheet.classList.remove("cc-front");
+  delete sheet.dataset.drag;
+  delete sheet.dataset.kind;
+
+  titleBar(() => `${direction(dir)} · ${act.label}`);
+  sheet.append(
+    node("p", "cc-subhead", `[${card.id}] ${card.title}`),
+    node("p", "cc-blurb", act.description)
+  );
+
+  let selectedDate = S.decisions[card.id]?.reviewDate || "";
+  let dateInput = null;
+
+  if(act.askDate){
+    const presets = [
+      { label: t("3 天后", "In 3 days"), value: dayOffset(3) },
+      { label: t("1 周后", "In 1 week"), value: dayOffset(7) },
+      { label: t("2 周后", "In 2 weeks"), value: dayOffset(14) },
+      { label: t("暂不设日期", "No date"), value: "" }
+    ];
+    const choices = node("div", "cc-choices");
+    const syncQuick = () => {
+      choices.querySelectorAll("button").forEach(b => {
+        b.setAttribute("aria-pressed", String(b.dataset.date === selectedDate));
+      });
+    };
+    presets.forEach(p => {
+      const b = node("button");
+      b.type = "button";
+      b.dataset.date = p.value;
+      b.append(node("span", "", p.label), node("small", "", p.value || t("空", "None")));
+      b.addEventListener("click", () => {
+        selectedDate = p.value;
+        if(dateInput) dateInput.value = selectedDate;
+        syncQuick();
+      });
+      choices.append(b);
+    });
+    sheet.append(choices);
+
+    const form = node("div", "cc-form");
+    const lbl = node("label");
+    lbl.append(node("span", "", t("可选复看日期（YYYY-MM-DD）", "Optional review date (YYYY-MM-DD)")));
+    dateInput = document.createElement("input");
+    dateInput.type = "date";
+    dateInput.max = "9999-12-31";
+    dateInput.value = selectedDate;
+    dateInput.addEventListener("change", () => {
+      selectedDate = dateInput.value;
+      syncQuick();
+    });
+    lbl.append(dateInput);
+    form.append(lbl);
+    sheet.append(form);
+    syncQuick();
+  }
+
+  const { ta, head } = createNoteInput(
+    card,
+    () => (locale === "en" ? "Optional: " : "选填：") + labels().notes[dir] + "…",
+    () => labels().notes[dir]
+  );
+  sheet.append(head, ta);
+
+  const actions = node("div", "cc-actions");
+  actions.append(
+    btn(t("返回卡面", "Back"), backToCard, "cc-alt"),
+    btn(
+      t(`确认${act.label}`, `Confirm: ${act.label}`),
+      () => {
+        if(dateInput && !dateInput.reportValidity()) return;
+        const cleanDate = dateInput?.value || "";
+        markDecision(card, dir, { reviewDate: cleanDate }, dir);
+      },
+      dir === "down" ? "cc-danger" : "cc-main"
+    )
+  );
+  sheet.append(actions);
+}
+
+function inlineDecision(row, meta, card, rec){
+  row.dataset.doneId = card.id;
+  const select = node("select", "cc-status-select");
+  ariaLabel(select, t(card.title + " · 处理决定", card.title + " · Decision"));
+  for(const key of DIRECTIONS){
+    const option = node("option", "", ACTIONS[key].label);
+    option.value = key;
+    select.append(option);
+  }
+  select.value = rec.action;
+  meta.append(select);
+  const date = node("input", "cc-review-date");
+  date.type = "date";
+  date.max = "9999-12-31";
+  ariaLabel(date, t(card.title + " · 复看日期", card.title + " · Review date"));
+  date.value = rec.reviewDate || "";
+  const act = ACTIONS[rec.action];
+  if(act.askDate || rec.reviewDate) meta.append(date);
+  function update(e){
+    if(!date.reportValidity() || (date.value && !isRealDay(date.value))) return;
+    const action = select.value;
+    const reviewDate = date.value;
+    if(action === rec.action && reviewDate === (rec.reviewDate || "")) return;
+    // Preserve the original swipe order for the pull tab, even after edits.
+    commit(() => {
+      S.decisions[card.id] = { ...rec, action, reviewDate };
+    }, t("已更新本地决定：" + card.title, "Decision updated: " + card.title));
+    const target = Array.from(sheet.querySelectorAll("[data-done-id]"))
+      .find(el => el.dataset.doneId === card.id);
+    target?.querySelector("." + e.target.className)?.focus({preventScroll:true});
+    target?.scrollIntoView({block:"nearest", behavior:"instant"});
+  }
+  select.addEventListener("change", update);
+  date.addEventListener("change", update);
+  const { ta, head } = createNoteInput(card, () => labels().notes[rec.action] +
+    (locale === "en" ? " · Add a note" : " · 轻点补充"), () => labels().notes[rec.action]);
+  ta.classList.add("cc-inline-note");
+  row.append(head, ta);
+}
+
+function renderDoneList(){
+  sheet.classList.remove("cc-front");
+  delete sheet.dataset.drag;
+  delete sheet.dataset.kind;
+
+  const doneInShelf = processedCards();
+  if(!doneInShelf.length){
+    const calm = node("div", "cc-calm");
+    calm.append(
+      node("h3", "", t("当前货架暂无已处理卡片", "No decisions on this shelf yet")),
+      node("p", "", t("回到「待筛选」滑动卡头或点击下方四向按钮，即可把卡片分流归档。", "Go to Pending and swipe a card header or choose one of the four actions.")),
+      btn(t("返回待筛选", "Back to pending"), () => { S.tab = "pending"; render(); persist(); }, "cc-main")
+    );
+    sheet.append(calm);
+    return;
+  }
+
+  const wrap = node("div", "cc-done-wrap");
+  for(const dir of DIRECTIONS){
+    const act = ACTIONS[dir];
+    const items = doneInShelf.filter(c => S.decisions[c.id]?.action === dir);
+    if(!items.length) continue;
+
+    const section = node("section");
+    const head = node("div", "cc-group-head");
+    head.append(
+      node("span", "", () => `${direction(dir)} · ${act.groupTitle}`),
+      node("span", "cc-group-count", countLabel(items.length, "项", "item"))
+    );
+    const list = node("div", "cc-done-list");
+
+    items.forEach(c => {
+      const rec = S.decisions[c.id];
+      const sh = SHELF_MAP.get(c.shelf) || { label: c.shelf, tone: 0 };
+      const row = node("div", "cc-done-item");
+      const top = node("div", "cc-done-top");
+      top.append(
+        node("div", "cc-done-title", `[${c.id}] ${c.title}`),
+        btn(t("恢复待筛", "Restore"), () => restoreCard(c), "cc-restore-btn")
+      );
+      const meta = node("div", "cc-done-meta");
+      const tag = node("span", "cc-tag", sh.label);
+      tag.dataset.tone = String(sh.tone);
+      meta.append(tag);
+      row.append(top, meta);
+      contextualHelp(c, top, row);
+      inlineDecision(row, meta, c, rec);
+      list.append(row);
+    });
+
+    section.append(head, list);
+    wrap.append(section);
+  }
+  sheet.append(wrap);
+}
+
+function renderSummary(){
+  sheet.classList.remove("cc-front");
+  delete sheet.dataset.drag;
+  delete sheet.dataset.kind;
+
+  titleBar(t("生成与复制回执", "Receipt preview"));
+
+  const stats = node("div", "cc-summary-stats");
+  for(const dir of DIRECTIONS){
+    const act = ACTIONS[dir];
+    const count = CARDS.filter(c => S.decisions[c.id]?.action === dir).length;
+    const box = node("div", "cc-stat-box");
+    box.append(node("b", "", String(count)), node("span", "", act.label));
+    stats.append(box);
+  }
+  sheet.append(stats);
+
+  const tip = node("div", "cc-fallback-tip");
+  tip.setAttribute("role", "status");
+  tip.hidden = true;
+  sheet.append(tip);
+
+  const area = node("textarea", "cc-summary-area");
+  area.id = "cc-receipt-text";
+  area.readOnly = true;
+  bindCopy(area, buildReceiptText, "value");
+  ariaLabel(area, t("标准回执文本", "Receipt text"));
+  sheet.append(area);
+
+  function selectAllFallback(showTip = true){
+    area.dataset.fallback = "true";
+    area.focus();
+    area.select();
+    try{ area.setSelectionRange(0, area.value.length); }catch{}
+    if(showTip){
+      tip.hidden = false;
+      bindCopy(tip, t(`当前容器未开放剪贴板写入，已为你全选下方回执，直接复制贴回给「${DECK.appLabel}」即可。`, `Clipboard access is unavailable. Copy the selected receipt and send it to ${DECK.appLabel}.`));
+    }
+  }
+
+  async function doCopy(){
+    tip.hidden = true;
+    delete area.dataset.fallback;
+    try{
+      if(navigator.clipboard && typeof navigator.clipboard.writeText === "function"){
+        await navigator.clipboard.writeText(area.value);
+        setStatus(t(`已复制回执，可贴回给「${DECK.appLabel}」核账`, `Receipt copied. Send it to ${DECK.appLabel} for verification.`));
+        return;
+      }
+    }catch{}
+    try{
+      area.focus();
+      area.select();
+      if(document.execCommand && document.execCommand("copy")){
+        setStatus(t(`已复制回执，可贴回给「${DECK.appLabel}」核账`, `Receipt copied. Send it to ${DECK.appLabel} for verification.`));
+        return;
+      }
+    }catch{}
+    selectAllFallback(true);
+  }
+
+  const actions = node("div", "cc-actions");
+  actions.append(
+    btn(t("返回", "Back"), backToCard, "cc-alt"),
+    btn(t("全选回执", "Select all"), () => selectAllFallback(false), "cc-alt"),
+    btn(t("一键复制回执", "Copy receipt"), doCopy, "cc-main", "copy")
+  );
+  sheet.append(actions);
+}
+
+function renderPause(){
+  sheet.classList.remove("cc-front");
+  delete sheet.dataset.drag;
+  delete sheet.dataset.kind;
+
+  titleBar(t("导出进度 / 粘贴恢复", "Back up or restore progress"));
+  sheet.append(
+    node("p", "cc-blurb", t(`导出文本与当前批次（${DECK.app} / ${DECK.batch} / ${DECK.version}）绑定，可跨设备或重启窗口后无损续筛，不会触发任何外部写入。`, `Save this text to resume on another device or later. It only works with this batch (${DECK.app} / ${DECK.batch} / ${DECK.version}). Nothing is sent automatically.`))
+  );
+
+  const exportArea = node("textarea", "cc-summary-area cc-compact-area");
+  exportArea.id = "cc-progress-export";
+  exportArea.readOnly = true;
+  exportArea.value = packProgress();
+  ariaLabel(exportArea, t("导出的进度数据", "Exported progress"));
+  sheet.append(exportArea);
+
+  const exportBtns = node("div", "cc-actions");
+  exportBtns.style.borderTop = "0";
+  exportBtns.style.paddingTop = "8px";
+  exportBtns.append(
+    btn(t("全选进度", "Select all"), () => {
+      exportArea.focus();
+      exportArea.select();
+    }, "cc-alt"),
+    btn(t("复制进度", "Copy progress"), async () => {
+      try{
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          await navigator.clipboard.writeText(exportArea.value);
+          setStatus(t("已复制本批次进度", "Progress copied"));
+          return;
+        }
+      }catch{}
+      exportArea.focus();
+      exportArea.select();
+      try{ document.execCommand("copy"); }catch{}
+      setStatus(t("已全选进度文本，请手动复制保存", "Progress selected. Copy and save it manually."));
+    }, "cc-main", "copy")
+  );
+  sheet.append(exportBtns);
+
+  const divider = node("div", "cc-pause-divider");
+  divider.append(node("p", "cc-subhead", t("粘贴恢复进度", "Restore from backup")));
+  const importArea = node("textarea", "cc-note");
+  importArea.id = "cc-progress-import";
+  bindCopy(importArea, t("在此粘贴同批次导出的 JSON 进度文本…", "Paste the progress JSON for this batch…"), "placeholder");
+  ariaLabel(importArea, t("粘贴待恢复的进度文本", "Paste saved progress"));
+  const msgEl = node("div", "cc-fallback-tip");
+  msgEl.setAttribute("role", "alert");
+  msgEl.hidden = true;
+  divider.append(importArea, msgEl);
+  sheet.append(divider);
+
+  const actions = node("div", "cc-actions");
+  actions.append(
+    btn(t("返回", "Back"), backToCard, "cc-alt"),
+    btn(t("确认恢复进度", "Restore progress"), () => {
+      msgEl.hidden = true;
+      try{
+        const restored = unpackProgress(importArea.value);
+        commit(() => { S = restored; }, t("已恢复粘贴的筛选进度", "Progress restored"));
+      }catch(err){
+        msgEl.hidden = false;
+        bindCopy(msgEl, err.copy || t("进度校验失败", "Invalid progress"));
+      }
+    }, "cc-main")
+  );
+  sheet.append(actions);
+}
+
+function renderReset(){
+  sheet.classList.remove("cc-front");
+  delete sheet.dataset.drag;
+  delete sheet.dataset.kind;
+
+  titleBar(t("重置本批次筛选进度", "Reset batch progress"));
+  sheet.append(
+    node("p", "cc-blurb", t(`确定清空本批次（${DECK.batch}）已做的 ${totalProcessedCount()} 项决策与全部备注吗？清空前建议先复制进度或回执留底。`, `Clear all decisions (${totalProcessedCount()}) and notes for ${DECK.batch}? Copy your progress or receipt first.`))
+  );
+  const actions = node("div", "cc-actions");
+  actions.append(
+    btn(t("取消", "Cancel"), backToCard, "cc-alt"),
+    btn(t("确认重置", "Reset batch"), resetAllCards, "cc-danger", "reset")
+  );
+  sheet.append(actions);
+}
+
+function toggleOverview(){
+  if(busy || drafting || writing || mode !== "card" || S.tab !== "pending" || !pendingCards().length) return;
+  spread = !spread;
+  render();
+}
+
+function render(){
+  const wasOpen = listEl.dataset.open === "true";
+  const keyboard = app.contains(document.activeElement) && document.activeElement.matches(":focus-visible");
+  const before = { rects: new Map(), previousCard: sheet.dataset.id };
+  if(!prefersReducedMotion()){
+    app.querySelectorAll("[data-id]").forEach(el => before.rects.set(el.dataset.id, el.getBoundingClientRect()));
+  }
+  if(drag) cancelDragOnBlur();
+  finishView.unmount(true);
+  endWriting();
+  sheet.style.transform = "";
+  delete sheet.dataset.id;
+  delete sheet.dataset.drag;
+  sheet.classList.remove("cc-front");
+  listEl.style.paddingTop = "";
+  if(!readingPoint) app.style.minHeight = "";
+
+  const locked = mode !== "card";
+  const pendingInShelf = pendingCards();
+  const doneInShelf = processedCards();
+  const doneTotal = totalProcessedCount();
+  const cur = currentCard();
+  if(cur && S.selected !== cur.id) S.selected = cur.id;
+
+  // Header
+  bindCopy(q("#cc-progress"), t(`已处理 ${doneTotal}/${CARDS.length}`, `Done ${doneTotal}/${CARDS.length}`));
+  const copyBtn = q("#cc-copy-btn");
+  copyBtn.dataset.hasDone = String(doneTotal > 0);
+  bindCopy(copyBtn.querySelector("span"), mode === "summary" ? t("返回卡面", "Back") : t("复制回执", "Copy receipt"));
+
+  // Shelf pills
+  app.querySelectorAll(".cc-pill").forEach(pill => {
+    const sh = pill.dataset.shelf;
+    pill.setAttribute("aria-pressed", String(S.shelf === sh));
+    pill.disabled = locked;
+    const count = sh === "all"
+      ? pendingCards("all").length
+      : pendingCards(sh).length;
+    const name = SHELF_MAP.get(sh)?.label || sh;
+    bindCopy(pill, sh === "all" ? t(`全部 (${count})`, `All (${count})`) : `${name} (${count})`);
+  });
+
+  // View tabs
+  const tabPending = q("#cc-tab-pending");
+  const tabDone = q("#cc-tab-done");
+  tabPending.setAttribute("aria-pressed", String(S.tab === "pending"));
+  tabDone.setAttribute("aria-pressed", String(S.tab === "done"));
+  tabPending.querySelector("span").textContent = String(pendingInShelf.length);
+  tabDone.querySelector("span").textContent = String(doneInShelf.length);
+  tabPending.disabled = locked;
+  tabDone.disabled = locked;
+
+  const canSpread = !locked && S.tab === "pending" && pendingInShelf.length > 0;
+  if(!canSpread) spread = false;
+  const spreadBtn = q("#cc-spread");
+  spreadBtn.disabled = !canSpread;
+  spreadBtn.hidden = S.tab === "done" || locked;
+  spreadBtn.replaceChildren(glyph(spread ? "layers" : "grid"), node("span", "", spread ? t("收起", "Close") : t("总览", "Overview")));
+  spreadBtn.setAttribute("aria-controls", "cc-list");
+  spreadBtn.setAttribute("aria-expanded", String(spread));
+  ariaLabel(spreadBtn, spread ? t("收起总览，返回当前卡", "Close overview and return to card") : t("展开卡片总览", "Open card overview"));
+
+  // Footer
+  q("#cc-pause").hidden = locked;
+  q("#cc-pause").disabled = busy;
+  q("#cc-undo").disabled = locked || !undoStack.length;
+  q("#cc-reset").disabled = locked || (doneTotal === 0 && Object.keys(S.notes).length === 0);
+  const canTurn = !locked && S.tab === "pending" && !spread && pendingInShelf.length > 1;
+  q("#cc-prev").disabled = !canTurn;
+  q("#cc-next").disabled = !canTurn;
+  if(S.tab === "done"){
+    bindCopy(q("#cc-index"), countLabel(doneInShelf.length, "项", "item"));
+  }else if(spread){
+    bindCopy(q("#cc-index"), countLabel(pendingInShelf.length, "张", "card"));
+  }else{
+    bindCopy(q("#cc-index"), `${cur ? pendingInShelf.indexOf(cur) + 1 : 0} / ${pendingInShelf.length}`);
+  }
+
+  // Stacked card headers (shared optical light source)
+  listEl.replaceChildren();
+  listEl.dataset.open = String(spread);
+  ariaLabel(listEl, spread ? t("卡片总览", "Card overview") : t("堆叠卡头", "Stacked cards"));
+  if(!locked && S.tab === "pending" && pendingInShelf.length){
+    const curIdx = cur ? pendingInShelf.indexOf(cur) : -1;
+    const orderedOthers = curIdx >= 0
+      ? [...pendingInShelf.slice(curIdx + 1), ...pendingInShelf.slice(0, curIdx)]
+      : pendingInShelf;
+    const stack = spread ? pendingInShelf : orderedOthers.slice(0, 3).reverse();
+    stack.forEach((row, i) => {
+      const sh = SHELF_MAP.get(row.shelf) || { label: row.shelf, tone: 0 };
+      const b = node("button", "cc-row cc-wallet");
+      b.type = "button";
+      b.dataset.id = row.id;
+      b.dataset.kind = String(sh.tone);
+      if(spread) b.setAttribute("aria-current", String(row.id === cur?.id));
+      b.style.setProperty("--inset", (spread ? 0 : (stack.length - i) * 1.6) + "%");
+      b.title = `${sh.label} · ${row.title}`;
+      b.addEventListener("click", () => selectCard(row.id));
+
+      const emb = node("span", "cc-emblem");
+      emb.append(glyph("tag"));
+      const arrow = glyph("right");
+      arrow.className = "cc-arrow";
+      b.append(
+        emb,
+        node("span", "cc-row-shelf", sh.label),
+        node("span", "cc-row-title", row.title)
+      );
+      if(row.badge){
+        b.append(node("span", "cc-row-type", row.badge));
+      }
+      b.append(arrow);
+      listEl.append(b);
+    });
+  }
+
+  // Main sheet body
+  sheet.replaceChildren();
+  sheet.hidden = spread;
+
+  if(mode === "pause") renderPause();
+  else if(mode.startsWith("action-")) renderActionConfirm(cur, mode.slice(7));
+  else if(mode === "summary") renderSummary();
+  else if(mode === "reset") renderReset();
+  else if(S.tab === "done") renderDoneList();
+  else if(!spread){ renderCardFront(cur); attachEdge(); }
+
+  const arriving = Boolean(cur && lastRenderedCardId && lastRenderedCardId !== cur.id);
+  lastRenderedCardId = cur ? cur.id : null;
+  finishView.mount(
+    sheet.querySelector(".cc-cover"),
+    arriving,
+    listEl.childElementCount ? listEl : null
+  );
+  restorePosition();
+  arrange(before, wasOpen, locked, keyboard);
+}
+
+// Event bindings
+app.querySelectorAll(".cc-pill").forEach(pill => {
+  pill.addEventListener("click", () => {
+    if(busy || mode !== "card") return;
+    const shelf = pill.dataset.shelf;
+    if(S.shelf === shelf) return;
+    S.shelf = shelf;
+    const first = pendingCards(shelf)[0];
+    if(first) S.selected = first.id;
+    setStatus("");
+    render();
+    persist();
+  });
+});
+
+q("#cc-tab-pending").addEventListener("click", () => {
+  if(busy || mode !== "card" || S.tab === "pending") return;
+  S.tab = "pending";
+  spread = false;
+  setStatus("");
+  render();
+  persist();
+});
+
+q("#cc-tab-done").addEventListener("click", () => {
+  if(busy || mode !== "card" || S.tab === "done") return;
+  S.tab = "done";
+  spread = false;
+  setStatus("");
+  render();
+  persist();
+});
+
+q("#cc-spread").addEventListener("click", toggleOverview);
+q("#cc-pause").addEventListener("click", () => openMode("pause"));
+
+q("#cc-copy-btn").addEventListener("click", () => {
+  if(busy) return;
+  if(mode === "summary") backToCard();
+  else openMode("summary");
+});
+
+q("#cc-prev").addEventListener("click", () => turnCard(-1));
+q("#cc-next").addEventListener("click", () => turnCard(1));
+
+q("#cc-undo").addEventListener("click", () => {
+  if(busy || mode !== "card" || !undoStack.length) return;
+  S = undoStack.pop();
+  spread = false;
+  persist();
+  render();
+  setStatus(t("已撤销上一步操作", "Last change undone"));
+});
+
+q("#cc-reset").addEventListener("click", () => {
+  if(busy || mode !== "card") return;
+  openMode("reset");
+});
+
+// Keyboard shortcuts (strictly guarded against IME & text inputs)
+document.addEventListener("keydown", e => {
+  if(e.isComposing || drafting || e.keyCode === 229 || e.defaultPrevented) return;
+  const activeEl = document.activeElement;
+  if(activeEl?.closest("textarea,input,select") && !(e.key === "Escape" && activeEl.readOnly)) return;
+  if(e.key === "Escape"){
+    const help = sheet.querySelector('.cc-question[aria-expanded="true"]');
+    if(help){ e.preventDefault(); help.click(); help.focus({preventScroll:true}); return; }
+    if(mode !== "card"){ e.preventDefault(); backToCard(); }
+    else if(spread){ e.preventDefault(); spread = false; render(); }
+    return;
+  }
+  if(mode === "card" && S.tab === "pending" && !spread && !e.altKey && !e.ctrlKey && !e.metaKey){
+    if(e.key === "ArrowLeft"){ e.preventDefault(); turnCard(-1); }
+    else if(e.key === "ArrowRight"){ e.preventDefault(); turnCard(1); }
+  }
+});
+
+// Four-way swipe gesture ONLY on .cc-cover (never fires on details/inputs/buttons)
+const STAMP_COLORS = {
+  right: "var(--jade)",
+  left: "var(--ice)",
+  up: "var(--gold)",
+  down: "var(--rust)"
+};
+
+function onDragMove(e){
+  if(!drag || drag.id !== e.pointerId) return;
+  const dx = e.clientX - drag.x;
+  const dy = e.clientY - drag.y;
+  const ax = Math.abs(dx), ay = Math.abs(dy);
+  if(Math.hypot(dx, dy) > 8) drag.moved = true;
+  finishView.move(e);
+  if(!drag.axis){
+    if(Math.max(ax, ay) < 9 || Math.min(ax, ay) > Math.max(ax, ay) * 0.83) return;
+    drag.axis = ax > ay ? "x" : "y";
+  }
+  const horizontal = drag.axis === "x";
+  const m = horizontal ? dx : dy;
+  const n = horizontal ? dy : dx;
+  const move = Math.sign(m) * Math.min(115, Math.abs(m) * 0.76);
+  sheet.style.transform = horizontal
+    ? `translateX(${move}px) rotate(${move * 0.035}deg)`
+    : `translateY(${move}px) scale(.986)`;
+  const threshold = horizontal ? drag.minX : drag.minY;
+  drag.dir = Math.abs(m) >= threshold && Math.abs(m) > Math.abs(n) * 1.15
+    ? (horizontal ? (dx < 0 ? "left" : "right") : (dy < 0 ? "up" : "down"))
+    : "";
+  if(drag.dir){
+    sheet.dataset.stamp = ACTIONS[drag.dir].stamp;
+    sheet.style.setProperty("--stamp-color", STAMP_COLORS[drag.dir]);
+  }else{
+    delete sheet.dataset.stamp;
+    sheet.style.removeProperty("--stamp-color");
+  }
+}
+
+function detachDragListeners(){
+  finishView.release();
+  window.removeEventListener("pointermove", onDragMove);
+  window.removeEventListener("pointerup", releaseDrag);
+  window.removeEventListener("pointercancel", releaseDrag);
+  window.removeEventListener("blur", cancelDragOnBlur);
+}
+
+function cancelDragOnBlur(){
+  finishView.reset();
+  if(!drag) return;
+  const d = drag;
+  drag = null;
+  detachDragListeners();
+  try{
+    if(sheet.hasPointerCapture && sheet.hasPointerCapture(d.id)){
+      sheet.releasePointerCapture(d.id);
+    }
+  }catch{}
+  delete sheet.dataset.stamp;
+  sheet.style.removeProperty("--stamp-color");
+  sheet.style.transform = "";
+}
+
+function releaseDrag(e){
+  if(!drag || drag.id !== e.pointerId) return;
+  const d = drag;
+  drag = null;
+  detachDragListeners();
+  try{
+    if(sheet.hasPointerCapture && sheet.hasPointerCapture(d.id)){
+      sheet.releasePointerCapture(d.id);
+    }
+  }catch{}
+  delete sheet.dataset.stamp;
+  sheet.style.removeProperty("--stamp-color");
+
+  if(e.type === "pointerup" && !d.moved && Math.hypot(e.clientX - d.x, e.clientY - d.y) <= 8 && performance.now() - d.start < 480){
+    sheet.style.transform = "";
+    toggleOverview();
+    return;
+  }
+  if(e.type === "pointerup" && d.dir){
+    const dx = e.clientX - d.x, dy = e.clientY - d.y;
+    const horizontal = d.axis === "x", v = horizontal ? dx : dy, cross = horizontal ? dy : dx;
+    const threshold = horizontal ? d.minX : d.minY;
+    const sign = d.dir === "left" || d.dir === "up" ? -1 : 1;
+    if(v * sign < threshold || Math.abs(v) <= Math.abs(cross) * 1.15) d.dir = "";
+  }
+  if(e.type === "pointercancel") finishView.reset();
+  if(e.type === "pointerup" && d.dir){
+    triggerAxis(currentCard(), d.dir);
+    return;
+  }
+  const before = sheet.style.transform;
+  sheet.style.transform = "";
+  if(before && !prefersReducedMotion() && sheet.animate){
+    try{
+      sheet.animate([{ transform: before }, { transform: "none" }], { duration: 180, easing: "ease-out" });
+    }catch{}
+  }
+}
+
+sheet.addEventListener("pointerdown", e => {
+  if(writing || !sheet.dataset.drag || busy || drafting || !e.isPrimary || e.button !== 0) return;
+  if(e.target.closest("button:not(.cc-peek),input,textarea,label,select,.cc-details")) return;
+  if(!e.target.closest(".cc-cover")) return;
+  if(drag) cancelDragOnBlur();
+  landing?.cancel();
+  try{
+    sheet.setPointerCapture(e.pointerId);
+  }catch{}
+  drag = {
+    id: e.pointerId,
+    moved: false,
+    start: performance.now(),
+    x: e.clientX,
+    y: e.clientY,
+    axis: "",
+    dir: "",
+    minX: Math.max(48, Math.min(76, (sheet.clientWidth || 320) * 0.18)),
+    minY: 50
+  };
+  finishView.press(e);
+  window.addEventListener("pointermove", onDragMove);
+  window.addEventListener("pointerup", releaseDrag);
+  window.addEventListener("pointercancel", releaseDrag);
+  window.addEventListener("blur", cancelDragOnBlur);
+});
+
+function renderFatalError(err){
+  try{
+    if(!sheet) return;
+    sheet.hidden = false;
+    sheet.classList.remove("cc-front");
+    const box = document.createElement("div");
+    box.className = "cc-error-fallback";
+    const h = document.createElement("h3");
+    bindCopy(h, t("卡包界面渲染遇到异常", "Unable to display the deck"));
+    const p = document.createElement("p");
+    bindCopy(p, t(`当前环境未能完成动态卡片渲染，请使用浏览器打开离线版或直接反馈给「${DECK.appLabel}」。`, `Open the offline file in a browser or contact ${DECK.appLabel}.`));
+    const pre = document.createElement("pre");
+    pre.textContent = err && err.message ? String(err.message) : String(err);
+    box.append(h, p, pre);
+    sheet.replaceChildren(box);
+  }catch{}
+}
+
+try{
+  render();
+}catch(err){
+  renderFatalError(err);
+}
+})();
+
+</script>
+</body>
+</html>

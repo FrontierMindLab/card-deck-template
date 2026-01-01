@@ -1,0 +1,7 @@
+{
+  "enabled": true,
+  "tilt": true,
+  "intensity": 1.0,
+  "maxDegrees": 3.1,
+  "sensorTimeout": 3600
+}

@@ -1,0 +1,95 @@
+#cc-app button.cc-speaker{
+ position:relative;z-index:3;flex:none;display:inline-flex;align-items:center;justify-content:center;
+ width:44px;height:44px;min-width:44px;min-height:44px;
+ padding:0;margin:-10px 0 -10px 0;border-radius:50%;
+ background:transparent;color:inherit;touch-action:manipulation
+}
+#cc-app .cc-face:has(.cc-speaker) .cc-question{margin-left:0}
+#cc-app .cc-face .cc-speaker i[data-ic] svg{width:20px;height:20px}
+#cc-app .cc-face .cc-speaker[aria-pressed="true"] i{color:var(--base);background:var(--wf-ink);border-radius:50%;padding:4px}
+#cc-app .cc-face:has(.cc-speaker){gap:4px}
+#cc-app .cc-face:has(.cc-speaker) .cc-face-badge{margin-left:3px}
+#cc-app .cc-cover button.cc-question,#cc-app .cc-cover button.cc-speaker{outline-offset:-4px}
+@container wallet (width < 375px){
+ #cc-app .cc-face:has(.cc-speaker) .cc-emblem{display:none}
+ #cc-app .cc-cover .cc-face{gap:3px}
+}
+@container wallet (width < 290px){
+ #cc-app .cc-face:has(.cc-speaker) .cc-face-badge i{display:none}
+}
+
+/* Expand inside the existing metadata line. Keep title, note and vertical anchor in place. */
+#cc-app .cc-face:has(.cc-speaker){position:relative;flex-wrap:nowrap}
+#cc-app .cc-face:has(.cc-capsule)>:not(.cc-capsule){visibility:hidden}
+#cc-app .cc-face .cc-capsule{
+ position:absolute;z-index:5;inset-inline:-4px;top:50%;margin-top:-22px;
+ display:flex;align-items:center;justify-content:center;gap:0;height:44px;
+ max-width:370px;margin-left:auto;padding-inline:3px;border-radius:28px;
+ color:#fbffff;font:550 13px/1 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;
+ background:linear-gradient(128deg,#ffffff22,#fff1 48%,#f4ffff1f),#06131ed9;
+ box-shadow:inset 0 1px 1px #ffffff66,inset 0 0 0 1px #e2ffff32,0 3px 9px #020c1c3d;
+ transform-origin:78% 50%;animation:cc-capsule-in .34s cubic-bezier(.17,.82,.25,1.14) both;
+ cursor:auto;touch-action:manipulation;user-select:none;-webkit-user-select:none;
+}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ #cc-app .cc-face .cc-capsule{
+  background:linear-gradient(134deg,#e8fbff21,#c7e5ff0a 54%,#ecffff20),#071523b8;
+  -webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);
+ }
+}
+#cc-app .cc-face .cc-capsule button{
+ display:grid;place-items:center;position:relative;flex:none;min-width:44px;
+ height:44px;min-height:44px;padding:0;margin:0;color:inherit;touch-action:manipulation;
+ background:transparent;border-radius:24px;outline-offset:-4px;overflow:hidden;
+}
+#cc-app .cc-capsule button:active{transform:scale(.94)}
+#cc-app .cc-capsule .cc-listen::before{
+ content:"";width:30px;height:30px;background:#f6ffff;border-radius:50%;box-shadow:0 1px 3px #07152344;
+}
+#cc-app .cc-capsule .cc-listen::after{
+ position:absolute;content:"";width:4px;height:12px;border-inline:3px solid #11263c;box-sizing:content-box;
+}
+#cc-app .cc-capsule .cc-listen[data-paused=true]::after{
+ width:0;height:0;margin-left:3px;border:7px solid transparent;border-right:0;border-left:11px solid #11263c
+}
+#cc-app .cc-face .cc-capsule button.cc-speed{
+ font-size:13px;font-weight:645;letter-spacing:-.02em;font-variant-numeric:tabular-nums;
+ min-width:50px;
+}
+#cc-app .cc-capsule .cc-speed::before,#cc-app .cc-capsule .cc-volume[aria-pressed=true]::before{
+ content:"";position:absolute;inset:9px 2px;border-radius:20px;background:#f3ffff22;
+ box-shadow:inset 0 .5px .5px #f7ffff33;
+}
+#cc-app .cc-capsule .cc-volume[aria-pressed=true]::before{inset:7px}
+#cc-app .cc-capsule .cc-volume svg{width:18px;height:18px}
+#cc-app .cc-capsule .cc-volume[data-silent=true]::after{
+ content:"";position:absolute;width:22px;height:1.5px;background:currentColor;transform:rotate(-45deg)
+}
+#cc-app .cc-capsule .cc-dismiss::before,#cc-app .cc-capsule .cc-dismiss::after{
+ content:"";position:absolute;width:16px;height:1.75px;background:currentColor;border-radius:2px;transform:rotate(45deg);
+}
+#cc-app .cc-capsule .cc-dismiss::after{transform:rotate(-45deg)}
+#cc-app .cc-capsule .cc-track,#cc-app .cc-capsule .cc-level{
+ display:flex;align-items:center;gap:8px;flex:1 1 0;min-width:0;width:0;margin:0 6px;
+ container-type:inline-size;color:inherit;
+}
+#cc-app .cc-capsule .cc-level{height:40px;accent-color:#efffff;cursor:pointer;touch-action:none}
+#cc-app .cc-capsule .cc-clock{font-size:11px;opacity:.88;font-variant-numeric:tabular-nums}
+#cc-app .cc-capsule .cc-line{
+ flex:1;height:4px;border-radius:4px;background:linear-gradient(90deg,#f3fffe var(--played,0%),#e6ffff47 0);
+}
+@container (width < 70px){#cc-app .cc-capsule .cc-clock{display:none}}
+@keyframes cc-capsule-in{
+ from{opacity:0;transform:scale(.68,.87);clip-path:inset(0 6% 0 72% round 28px)}
+ to{opacity:1;transform:scale(1);clip-path:inset(0 0 0 0 round 28px)}
+}
+@media (prefers-reduced-motion:reduce){#cc-app .cc-face .cc-capsule{animation:none}}
+#cc-app[data-reduced=true] .cc-face .cc-capsule,#cc-app .cc-face .cc-capsule[data-quiet]{animation:none}
+@container wallet (min-width:625px){
+ #cc-app .cc-face:has(.cc-capsule)>:is(.cc-emblem,.cc-face-badge,.cc-face-shelf){visibility:visible}
+ #cc-app .cc-face:has(.cc-capsule)>.cc-face-badge{max-width:96px;overflow:hidden;text-overflow:ellipsis}
+ #cc-app .cc-face:has(.cc-capsule)>.cc-face-shelf{max-width:64px;overflow:hidden;text-overflow:ellipsis}
+}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){
+ #cc-app .cc-face .cc-capsule{background:#152b3a;backdrop-filter:none;-webkit-backdrop-filter:none}
+}

@@ -1,0 +1,309 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "deck.schema.json",
+  "title": "Universal Screening Card Deck Schema",
+  "description": "通用筛选卡包输入规范（整叠光影模板 v1）。仅用于本地筛选与生成回执文本，不会因滑卡或本地保存自动触发任何外部写入。 Local screening and text receipts only. No automatic external writes.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "app",
+    "appLabel",
+    "batch",
+    "version",
+    "title",
+    "shelves",
+    "actions",
+    "cards"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0",
+      "description": "卡包规范版本号。 Deck format version."
+    },
+    "locale": {
+      "type": "string",
+      "enum": ["zh", "en"],
+      "default": "zh",
+      "description": "初始界面与回执语言。 Initial interface and receipt language."
+    },
+    "app": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{0,31}$",
+      "description": "目标应用或工作流英文标识（用于独立存储键 deck.<app>.<batch>.v1 及回执核账）。 Application ID for storage and reconciliation."
+    },
+    "appLabel": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32,
+      "pattern": "^[^\r\n\u0085\u2028\u2029｜]+$",
+      "description": "目标应用或工作流的展示名称。 Display name of the recipient."
+    },
+    "batch": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,47}$",
+      "description": "本批次唯一编号（请勿跨批次复用，防止串单）。 Unique batch ID. Use a new ID per round."
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,15}$",
+      "description": "卡包内容版本号（如 v1、v1.1），写入回执抬头用于核账。 Content version checked against the receipt."
+    },
+    "storageKey": {
+      "type": "string",
+      "pattern": "^deck[.][a-z0-9][a-z0-9_-]{0,31}[.][A-Za-z0-9][A-Za-z0-9._-]{0,47}[.]v1$",
+      "description": "可选显式存储键；省略时由构建器自动生成为 deck.<app>.<batch>.v1，若填写则必须与 app/batch 一致。 Optional key, derived from app and batch when omitted. Must match deck.<app>.<batch>.v1."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 48,
+      "pattern": "^[^\r\n\u0085\u2028\u2029｜]+$",
+      "description": "卡包顶部主标题。 Deck heading."
+    },
+    "subtitle": {
+      "type": "string",
+      "maxLength": 120,
+      "description": "可选副标题或批次说明。 Optional subtitle or batch description."
+    },
+    "fieldLabels": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "可选卡面正文栏位自定义文案。 Optional custom field labels.",
+      "properties": {
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "premise": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "advice": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "notePlaceholder": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        }
+      }
+    },
+    "receiptFooterNote": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240,
+      "pattern": "^[^\r\n\u0085\u2028\u2029]+$",
+      "description": "可选回执尾部提示语，默认强调「仅在用户主动贴回回执并核账后处理」。 Optional footer about manual receipt handling."
+    },
+    "finish": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "可选整叠光影光学参数配置。 Optional lighting and tilt settings.",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "tilt": {
+          "type": "boolean"
+        },
+        "intensity": {
+          "type": "number",
+          "minimum": 0.2,
+          "maximum": 1.35
+        },
+        "maxDegrees": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "sensorTimeout": {
+          "type": "integer",
+          "minimum": 1500,
+          "maximum": 8000
+        }
+      }
+    },
+    "shelves": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 6,
+      "description": "货架分类定义列表（每个货架对应一组低饱和光影色板）。 Shelf definitions and their color palettes.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "label"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_-]{0,23}$",
+            "description": "货架标识（不可为 all，且在 shelves 中唯一）。 Unique shelf ID. The value all is reserved."
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16,
+            "pattern": "^[^\r\n\u0085\u2028\u2029｜]+$",
+            "description": "货架展示名称。 Shelf name."
+          },
+          "tone": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 5,
+            "description": "可选色板编号（0=青翠、1=靛蓝、2=赭陶、3=绛紫、4=苔绿、5=烟灰）；省略时按序号循环分配。 Palette index from 0 to 5, assigned cyclically by default."
+          }
+        }
+      }
+    },
+    "actions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["right", "left", "up", "down"],
+      "description": "可定制四向动作文案（右滑/左滑/上滑/下滑分别对应标签、印章、说明与回执分组名）。 Custom labels, stamps, descriptions and receipt groups for all four directions.",
+      "properties": {
+        "right": { "$ref": "#/$defs/actionSpec" },
+        "left": { "$ref": "#/$defs/actionSpec" },
+        "up": { "$ref": "#/$defs/actionSpec" },
+        "down": { "$ref": "#/$defs/actionSpec" }
+      }
+    },
+    "cards": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "description": "待筛选卡片数组（5 字段核心卡结构 + 可选扩展字段）。 Cards with five core fields and optional details.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "shelf", "title", "premise", "advice"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$",
+            "description": "卡片唯一编号（回执对账白名单主键）。 Unique card ID used for reconciliation."
+          },
+          "shelf": {
+            "type": "string",
+            "description": "所属货架 id，必须存在于 shelves[].id 中。 Must reference an existing shelf ID."
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[^\r\n\u0085\u2028\u2029｜]+$",
+            "description": "卡片标题。 Card title."
+          },
+          "subtitle": {
+            "type": "string",
+            "maxLength": 120,
+            "description": "卡头定位副标题，省略时显示货架名和角标。 Optional subtitle. Defaults to shelf and badge."
+          },
+          "premise": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 400,
+            "description": "前提、背景或现状说明。 Context or current situation."
+          },
+          "advice": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 400,
+            "description": "参考建议或下一步评估方向。 Suggested next step."
+          },
+          "summary": {
+            "type": "string",
+            "maxLength": 240,
+            "description": "可选核心看点或一句话价值摘要。 Optional short summary."
+          },
+          "badge": {
+            "type": "string",
+            "maxLength": 24,
+            "description": "可选卡面角标（如「书摘」「评审」「试用」）。 Optional badge."
+          },
+          "sourceIds": {
+            "type": "array",
+            "maxItems": 16,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "pattern": "^[^\r\n\u0085\u2028\u2029｜、]+$"
+            },
+            "description": "可选溯源编号列表（如笔记号或条目号）。 Optional source identifiers."
+          },
+          "tags": {
+            "type": "array",
+            "maxItems": 8,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 24
+            },
+            "description": "可选展示标签列表。 Optional display tags."
+          },
+          "audioFile": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._/-]{0,127}[.]mp3$",
+            "description": "可选本地 MP3 文件相对路径（仅 --mode offline 生效，--mode embed 构建时自动忽略且不注入任何音频代码）。 Relative local MP3 path. Ignored in embed mode."
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "actionSpec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "description", "groupTitle"],
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 12,
+          "description": "按钮短标签（建议 2-5 字）。 Short button label."
+        },
+        "stamp": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16,
+          "description": "拖动越过阈值时卡面显示的印章文案（省略时复用 label）。 Swipe stamp. Defaults to the button label."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "该动作的解释说明，展示于子面板与操作提示。 Description shown in the confirmation panel."
+        },
+        "groupTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[^\r\n\u0085\u2028\u2029】]+$",
+          "description": "生成回执与已处理清单中的归档分组名。 Group name in receipts and the completed list."
+        },
+        "noteLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16,
+          "pattern": "^[^\r\n\u0085\u2028\u2029：]+$",
+          "description": "该归档项在回执中的备注前缀（默认「备注」）。 Custom note prefix. Defaults to the localized note label."
+        },
+        "confirm": {
+          "type": "boolean",
+          "default": false,
+          "description": "四向默认直滑。设为 true 则先打开确认与备注面板。 Open a confirmation panel before recording this decision."
+        },
+        "askDate": {
+          "type": "boolean",
+          "default": false,
+          "description": "设为 true 则滑动后打开带可选复看日期的面板，无需另开 confirm。 Offer a review date even when confirmation is off."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "schemaVersion": "1.0",
+  "app": "starter",
+  "appLabel": "示例工作台",
+  "batch": "starter-2026-01",
+  "version": "v1",
+  "storageKey": "deck.starter.starter-2026-01.v1",
+  "title": "通用筛选卡包 · 入门示例",
+  "subtitle": "从阅读、设计和工具清单中选出下一步要做的事。",
+  "fieldLabels": {
+    "summary": "事项摘要",
+    "premise": "当前前提",
+    "advice": "参考建议",
+    "notePlaceholder": "选填：补充约束条件、修改意见或后续排期说明…"
+  },
+  "finish": {
+    "enabled": true,
+    "tilt": true,
+    "intensity": 1.0,
+    "maxDegrees": 3.1,
+    "sensorTimeout": 3600
+  },
+  "shelves": [
+    { "id": "reading", "label": "读书笔记", "tone": 0 },
+    { "id": "design", "label": "设计评审", "tone": 1 },
+    { "id": "tools", "label": "工具试用", "tone": 2 }
+  ],
+  "actions": {
+    "right": {
+      "label": "优先推进",
+      "stamp": "优先推进",
+      "description": "纳入本轮优先清单，按卡面建议或补充备注继续整理与推进。",
+      "groupTitle": "优先推进",
+      "noteLabel": "推进备注",
+      "confirm": false,
+      "askDate": false
+    },
+    "left": {
+      "label": "改期再看",
+      "stamp": "改期再看",
+      "description": "当前条件未齐或优先级靠后，可在备注里写明复看条件。",
+      "groupTitle": "改期再看",
+      "noteLabel": "复看条件",
+      "confirm": false,
+      "askDate": false
+    },
+    "up": {
+      "label": "展开讨论",
+      "stamp": "展开讨论",
+      "description": "方向值得探索但边界尚未敲定，贴回回执后再单独展开方案细化。",
+      "groupTitle": "展开讨论",
+      "noteLabel": "讨论焦点",
+      "confirm": false,
+      "askDate": false
+    },
+    "down": {
+      "label": "暂归档",
+      "stamp": "松开归档",
+      "description": "本轮暂不投入精力，先归档留痕减负，后续有需要可随时恢复。",
+      "groupTitle": "暂归档",
+      "noteLabel": "归档原因",
+      "confirm": false,
+      "askDate": false
+    }
+  },
+  "cards": [
+    {
+      "id": "starter-01",
+      "subtitle": "入门示例 · 核心阅读笔记",
+      "shelf": "reading",
+      "badge": "书摘",
+      "title": "梳理分布式复制章节核心对比表",
+      "summary": "将单主、多主与无主复制的写入延迟、冲突解决和容错边界整理成一页速查表。",
+      "premise": "当前读书笔记仍停留在逐段摘录状态，缺少面向实际选型的横向对照维度。",
+      "advice": "建议优先推进：先提炼 4 个核心权衡维度与常见故障场景，补充最小示意图。",
+      "sourceIds": ["NOTE-101"],
+      "tags": ["技术阅读", "架构笔记"]
+    },
+    {
+      "id": "starter-02",
+      "shelf": "design",
+      "badge": "评审",
+      "title": "统一组件库深浅模式高对比度色板",
+      "summary": "为卡片与标签提供 6 组受控低饱和配色，兼顾浅色纸感与深色弱光可读性。",
+      "premise": "部分页面仍混用自定义十六进制颜色，在宿主深浅主题切换时容易出现对比度不足。",
+      "advice": "建议展开讨论：确认是否固定为 6 组语义色板，并补齐无障碍对比度抽检清单。",
+      "sourceIds": ["DR-204", "DR-205"],
+      "tags": ["界面设计", "无障碍"]
+    },
+    {
+      "id": "starter-03",
+      "shelf": "tools",
+      "badge": "试用",
+      "title": "验证零依赖静态构建与门禁脚本",
+      "summary": "仅用 Python 标准库完成模板构建、体积检查与回执解析，降低本地复用门槛。",
+      "premise": "已完成最小构建原型，需要在不同终端环境下验证脚本无副作用与确定性输出。",
+      "advice": "建议优先推进：补充完整单元测试覆盖异常批次、未知卡号与静态合规拦截。",
+      "sourceIds": ["TOOL-301"],
+      "tags": ["工程工具", "零依赖"]
+    },
+    {
+      "id": "starter-04",
+      "shelf": "reading",
+      "badge": "清单",
+      "title": "整理动效无障碍降级与弱网适配笔记",
+      "summary": "归纳 prefers-reduced-motion 与无脚本静态清单兜底的常见实现要点。",
+      "premise": "在受限容器或弱设备环境中，复杂动画与本地存储权限可能受限，需提前规划降级路径。",
+      "advice": "建议改期再看：待主交互流程稳定后，再结合实际阅读反馈补充移动端测试记录。",
+      "sourceIds": ["NOTE-108"],
+      "tags": ["交互规范", "降级策略"]
+    }
+  ]
+}

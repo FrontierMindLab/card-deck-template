@@ -1,0 +1,161 @@
+/* Surface material. The host owns the card's transform, content and gesture hit testing. */
+[data-wf-surface]{
+  --wf-hue:#174058;
+  --wf-deep:#0b1624;
+  --wf-accent:#89d0ff;
+  --wf-power:1;
+  --wf-x:68%; --wf-y:34%;
+  --wf-scroll:0%; --wf-fall:0%; --wf-slant:0deg;
+  --wf-glow:0; --wf-axis:113deg; --wf-lift:0; --wf-rotate:0 1 0 0deg;
+  --wf-shadow-x:0px; --wf-shadow-y:7px; --wf-blur:17px;
+  --wf-ink:light-dark(#fff,#f8fcff);
+  rotate:var(--wf-rotate);
+}
+[data-wf-surface] [data-wf-cover]{
+  position:relative;overflow:hidden;isolation:isolate;color:var(--wf-ink);
+}
+[data-wf-cover] .wf-finish,
+[data-wf-cover] .wf-finish>i{
+  position:absolute;display:block;inset:0;overflow:hidden;
+  pointer-events:none;user-select:none;-webkit-user-select:none;
+}
+[data-wf-cover] .wf-finish{
+  z-index:-1;
+  background:
+    linear-gradient(160deg,#ffffff19,transparent 33%,#0000001e 75%,#ffffff10),
+    radial-gradient(ellipse 107% 122% at 7% -12%,var(--wf-hue),transparent 90%),
+    linear-gradient(118deg,var(--wf-deep) 12%,var(--wf-hue) 145%);
+}
+[data-wf-cover] .wf-finish>.wf-halo{
+  opacity:calc(var(--wf-power) * (.54 + var(--wf-lift) * .26));
+  background:
+    radial-gradient(ellipse 44% 77% at var(--wf-x) var(--wf-y),#ffffffe0 0%,#eeffff54 17%,#eaffff17 51%,transparent 83%),
+    radial-gradient(ellipse 67% 112% at 115% 16%,color-mix(in srgb,var(--wf-accent) 56%,transparent),transparent 80%);
+}
+[data-wf-cover] .wf-finish>.wf-film{
+  inset:-62% -42%;overflow:visible;
+  background:
+    radial-gradient(ellipse 44% 93% at 43% 82%,transparent 28%,#53bde51c 36%,#8bfff846 39%,#fffbc445 42%,#ffa5c745 45%,#9792ff21 50%,transparent 53%),
+    linear-gradient(131deg,transparent 28%,#7adaff17 32%,#93f6ff39 37%,#fff1 42%,transparent 45%,#959aff37 51%,#bf8df959 53%,#f8bac455 55%,#fff7d778 57%,#a7ffdf69 59%,#79ddff4f 62%,#7aa3ff17 66%,transparent 69%);
+  opacity:calc(var(--wf-power) * (.53 + var(--wf-lift) * .35 + var(--wf-glow) * .15));
+  transform:translate3d(var(--wf-scroll),var(--wf-fall),0) rotate(var(--wf-slant));
+}
+[data-wf-cover] .wf-finish>.wf-dots{
+  /* The tiny apertures stay attached to the card. Only light moves underneath them. */
+  mask-image:radial-gradient(circle closest-side,#000 39%,#0009 55%,transparent 70%);
+  -webkit-mask-image:radial-gradient(circle closest-side,#000 39%,#0009 55%,transparent 70%);
+  -webkit-mask-size:3px 3px;mask-size:3px 3px;
+  background:
+    linear-gradient(128deg,transparent 9%,#dae4ff36 23%,transparent 40%),
+    radial-gradient(ellipse 34% 116% at var(--wf-x) var(--wf-y),#fff 3%,#fff8 22%,transparent 79%);
+  opacity:calc(var(--wf-power) * (.56 + var(--wf-lift) * .25 + var(--wf-glow) * .12));
+}
+[data-wf-cover] .wf-dots::before{
+  content:"";position:absolute;inset:-65% -42%;
+  background:
+    radial-gradient(ellipse 44% 93% at 43% 82%,transparent 28%,#69ceff45 33%,#51cfffcb 36%,#78fff1ef 39%,#fff7b4ed 41%,#ffb6cbef 43%,#be9cffef 46%,#7795ffa3 49%,transparent 55%),
+    linear-gradient(125deg,transparent 22%,#9685ff88 37%,#dcb4ffb2 42%,#e8fac35f 45%,#8affd24f 50%,#57d7ff6e 53%,#9ec4ff8c 61%,#f9e0ee7e 68%,transparent 74%);
+  transform:translate3d(var(--wf-scroll),var(--wf-fall),0) rotate(var(--wf-slant));
+}
+[data-wf-cover] .wf-finish>.wf-shine{
+  inset:-72% -46%;
+  transform:translate3d(calc((var(--wf-x) - 68%) * .48),calc((var(--wf-y) - 34%) * .2),0) rotate(calc(var(--wf-slant) * .55));
+  background:
+    radial-gradient(ellipse 47% 65% at 63% 6%,transparent 63%,#cbffec29 69%,#fff9 72%,#cbedff32 73%,transparent 77%),
+    linear-gradient(121deg,transparent 29%,#c8e8ff1a 38%,#eef1ff42 41%,#f6fff717 45%,transparent 49%,
+      transparent 53%,#ffffff15 56%,#fff7 58%,#fff1 59%,transparent 67%);
+  opacity:calc(var(--wf-power) * (.37 + var(--wf-lift) * .38 + var(--wf-glow) * .21));
+}
+[data-wf-cover] .wf-finish>.wf-shade{
+  background:
+    radial-gradient(ellipse 59% 93% at 12% 79%,color-mix(in srgb,var(--wf-deep) 88%,transparent),transparent 93%),
+    linear-gradient(96deg,#040d195c 0%,#040f1b61 35%,#07132248 58%,#07132207 79%),
+    linear-gradient(to bottom,#050b1b56,#09102148 21%,transparent 48%,#0006 142%);
+}
+[data-wf-cover] .wf-finish>.wf-tip{
+  background:
+    radial-gradient(ellipse 17% 42% at var(--wf-x) var(--wf-y),#fffa,#e9fff925 44%,transparent 92%),
+    radial-gradient(ellipse 34% 6% at var(--wf-x) 0%,#fff8,transparent 89%);
+  opacity:calc(var(--wf-power) * var(--wf-lift) * .50);
+  -webkit-mask-image:linear-gradient(90deg,#0004 27%,#0007 54%,black 86%);
+  mask-image:linear-gradient(90deg,#0004 27%,#0007 54%,black 86%);
+}
+[data-wf-cover] .wf-finish::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;
+  box-shadow:inset 0 1px 0 #fff6,inset 1px 0 0 #fff3,inset 0 -1px 0 #0004;
+  background:radial-gradient(ellipse 36% 120% at var(--wf-x) var(--wf-y),#fff,#acfbff8c,transparent 91%);
+  padding:1.15px;pointer-events:none;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  mask-composite:exclude;
+}
+[data-wf-cover] .wf-finish{border-radius:inherit}
+/* Three foil cards drawn with CSS. The mark also works with motion disabled. */
+.wf-mark{
+  position:relative;flex:none;display:block;width:84px;height:68px;isolation:isolate;
+  pointer-events:none;user-select:none;
+  transform:translate3d(var(--wf-dx,0),var(--wf-dy,0),0);
+  filter:drop-shadow(0 4px 4px #03192c59);
+}
+.wf-mark::before,.wf-mark::after,.wf-mark i{
+  content:"";position:absolute;left:20%;top:31%;width:60%;aspect-ratio:1;
+  border-radius:17%;border:2px solid #c5faff;
+  transform:scaleY(.54) rotate(45deg);
+  background:linear-gradient(135deg,#557a9b,#203552 72%,#b6edf6);
+}
+.wf-mark i{top:15%;border-color:#ffe3fa;background:linear-gradient(135deg,#c0f3ed,#476c92 74%,#c7e5ff)}
+.wf-mark::after{
+  top:-1%;border-color:#eaffff;
+  background:linear-gradient(115deg,#fff0d4,#a0eff2 22%,#9cbef2 40%,#fafdfa 55%,#e0bdf6 72%,#a3f4e7);
+  background-size:150% 100%;background-position:var(--wf-x,68%) center;
+  box-shadow:inset 0 0 0 5px #eaffff55,inset 0 0 0 7px #19336855;
+}
+@media (prefers-reduced-motion:reduce){
+ [data-wf-surface]{rotate:none}
+ [data-wf-cover] .wf-finish,[data-wf-cover] .wf-finish>*{animation:none!important;transition:none!important}
+}
+@supports not (mask-composite:exclude){
+ [data-wf-cover] .wf-finish::after{background:none}
+}
+@supports not (mask-size:3px 3px){
+ [data-wf-cover] .wf-dots{display:none!important}
+}
+
+/* Optional header stack. Its children retain their original shape, text and tap targets.
+   Only ::after is reserved for the printed foil. One shared light moves behind the dots. */
+[data-wf-field]>*{
+  --wf-phase:0%;
+  --wf-at:clamp(20%,calc(24% + var(--wf-x,68%) * .68 + var(--wf-phase) + var(--wf-pan,0%)),95%);
+  --wf-light-y:calc(2px + var(--wf-y,34%) * .42);
+  --wf-sheen:calc(var(--wf-power,1) * (.36 + .20 * var(--wf-lift,0) + .12 * var(--wf-glow,0)));
+  position:relative;isolation:isolate;
+}
+[data-wf-field]>:nth-child(6n+1){--wf-phase:-7%}
+[data-wf-field]>:nth-child(6n+2){--wf-phase:-3%}
+[data-wf-field]>:nth-child(6n+3){--wf-phase:1%}
+[data-wf-field]>:nth-child(6n+4){--wf-phase:5%}
+[data-wf-field]>:nth-child(6n+5){--wf-phase:4%}
+[data-wf-field]>:is(:active,:focus-visible,[aria-current=true]){--wf-sheen:calc(var(--wf-power,1) * .70)}
+[data-wf-field]>[data-wf-near]{
+  --wf-sheen:calc(var(--wf-power,1) * .89);
+  --wf-at:clamp(16%,calc(7% + var(--wf-x,68%) * .91),96%);
+}
+[data-wf-field]>*::after{
+  content:"";position:absolute;inset:0 0 var(--wf-overlap,0px);z-index:-1;
+  border-radius:inherit;pointer-events:none;
+  opacity:var(--wf-sheen);
+  background:
+    radial-gradient(ellipse 24% 68px at var(--wf-at) var(--wf-light-y),#fffffff2 1%,#e6f1ff29 61%,transparent 92%),
+    linear-gradient(var(--wf-axis,117deg),
+      transparent calc(var(--wf-at) - 33%),#6fbbf742 calc(var(--wf-at) - 23%),
+      #96e8ffbf calc(var(--wf-at) - 16%),#cdb2ff94 calc(var(--wf-at) - 10%),
+      #ffb1ccab calc(var(--wf-at) - 5%),#fff3b1bd calc(var(--wf-at) - 1%),
+      #a8ffdecb calc(var(--wf-at) + 4%),#83d9ffea calc(var(--wf-at) + 8%),
+      #9385ff7d calc(var(--wf-at) + 14%),transparent calc(var(--wf-at) + 25%));
+  -webkit-mask:radial-gradient(circle closest-side,#000 36%,#0008 55%,transparent 73%) 0 0/3px 3px;
+  mask:radial-gradient(circle closest-side,#000 36%,#0008 55%,transparent 73%) 0 0/3px 3px;
+}
+@supports not (mask-size:3px 3px){
+  [data-wf-field]>*::after{opacity:.14}
+}
